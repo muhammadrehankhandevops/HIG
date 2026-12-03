@@ -1,19 +1,16 @@
-import Image from "next/image";
 import GoldButton from "./GoldButton";
+import HeroSlider, { type HeroSlide } from "./HeroSlider";
+
+const slides: HeroSlide[] = [
+  { src: "/images/hero-bg.png", alt: "Beyond the Visible on top of the book stack" },
+  { src: "/images/hero-slide-2.png", alt: "No True Secrets on top of the book stack" },
+  { src: "/images/hero-slide-3.png", alt: "The Little Tornado on top of the book stack" },
+];
 
 export default function Hero() {
   return (
     <section className="absolute left-0 top-0 z-[1] h-[1155px] w-[1920px]">
-      <div className="absolute left-0 top-[-1px] h-[1156px] w-[1920px] overflow-hidden">
-        <Image
-          src="/images/hero-bg.png"
-          alt=""
-          fill
-          priority
-          sizes="1920px"
-          className="object-cover"
-        />
-      </div>
+      <HeroSlider slides={slides} />
 
       <h1 className="absolute left-[202px] top-[250px] font-playfair text-[85px] font-normal capitalize leading-[90px] text-cream whitespace-nowrap">
         Look Beyond

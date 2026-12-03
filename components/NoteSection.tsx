@@ -3,7 +3,7 @@ import Image from "next/image";
 /* Figma y 1094 → 2273. Local y = page y − 1094. */
 export default function NoteSection() {
   return (
-    <section className="absolute left-0 top-[1094px] z-[8] h-[1179px] w-[1920px]">
+    <section className="pointer-events-none absolute left-0 top-[1094px] z-[8] h-[1179px] w-[1920px]">
       {/* image 25 (page y 1155) */}
       <div className="absolute left-0 top-[61px] h-[1043px] w-[1920px] overflow-hidden">
         <div className="absolute left-0 top-[1.81%] h-[98.21%] w-full">
@@ -11,18 +11,18 @@ export default function NoteSection() {
         </div>
       </div>
       {/* Rectangle 12 — fade from hero */}
-      <div className="absolute left-[-108px] top-0 h-[178px] w-[2136px] bg-navy blur-[50px]" />
+      <div className="pointer-events-none absolute left-[-108px] top-0 h-[178px] w-[2136px] bg-navy blur-[50px]" />
       {/* Rectangle 15 — darken behind text */}
-      <div className="absolute left-[858px] top-[347px] h-[564px] w-[1064px] bg-navy blur-[75px]" />
+      <div className="pointer-events-none absolute left-[858px] top-[347px] h-[564px] w-[1064px] bg-navy blur-[75px]" />
       {/* Rectangle 18 — glow into collection */}
-      <div className="absolute left-[-108px] top-[1008px] h-[171px] w-[2136px] blur-[50px]">
+      <div className="pointer-events-none absolute left-[-108px] top-[1008px] h-[171px] w-[2136px] blur-[50px]">
         <Image src="/images/glow-18.png" alt="" fill sizes="2136px" className="object-cover" />
       </div>
       {/* Rectangle 22 */}
-      <div className="absolute left-[589px] top-[154px] h-[854px] w-[371px] bg-[#00101a] blur-[42.5px]" />
+      <div className="pointer-events-none absolute left-[589px] top-[154px] h-[854px] w-[371px] bg-[#00101a] blur-[42.5px]" />
 
       {/* Frame 19 (page 185, 1248) */}
-      <div className="absolute left-[185px] top-[154px] h-[800px] w-[1543px]">
+      <div className="pointer-events-auto absolute left-[185px] top-[154px] h-[800px] w-[1543px]">
         <p className="absolute left-[6px] top-0 font-montserrat text-[30px] font-bold capitalize leading-[37px] whitespace-nowrap gold-text">
           A Note Before the Books
         </p>
