@@ -2,9 +2,11 @@ import Image from "next/image";
 import GoldButton from "./GoldButton";
 
 const books = [
-  { title: "Beyond the Visible", subtitle: "The Color of the One", left: 429, top: 0, h: 185, btnTop: 132, subW: undefined },
-  { title: "No True Secrets", subtitle: "By Hig", left: 807, top: 0, h: 186, btnTop: 133, subW: undefined },
-  { title: "The Little Tornado", subtitle: "Notes on Scale, Friction, undivided flow", left: 1185, top: -2, h: 188, btnTop: 134, subW: 420 },
+  // Order follows the artwork (collection-bg.png): Tornado left, No True Secrets centre, Beyond right.
+  // All three share the same title top and button top so the captions line up.
+  { title: "The Little Tornado", subtitle: "Notes on Scale, Friction,\nundivided flow", left: 429, top: 0, h: 196, btnTop: 142, href: "/the-little-tornado" },
+  { title: "No True Secrets", subtitle: "By Hig", left: 807, top: 0, h: 196, btnTop: 142, href: "/no-true-secrets" },
+  { title: "Beyond the Visible", subtitle: "The Color of the One", left: 1185, top: 0, h: 196, btnTop: 142, href: "/beyond-the-visible" },
 ];
 
 /* Figma y 3061 → 4411. Local y = page y − 3061. */
@@ -115,12 +117,8 @@ export default function Author() {
           <h3 className="absolute left-0 top-0 font-playfair text-[35px] font-medium capitalize leading-[90px] text-heading whitespace-nowrap">
             {b.title}
           </h3>
-          <p
-            style={{ width: b.subW }}
-            className={`absolute left-0 top-[73px] font-montserrat text-[19px] font-medium capitalize leading-[30px] text-body ${
-              b.subW ? "" : "whitespace-nowrap"
-            }`}
-          >
+          <p className="absolute left-0 top-[73px] font-montserrat text-[19px] font-medium capitalize leading-[30px] text-body whitespace-pre">
+
             {b.subtitle}
           </p>
           <GoldButton
@@ -128,7 +126,7 @@ export default function Author() {
             width={198}
             size="sm"
             icon="arrow-sm"
-            href="#"
+            href={b.href}
             className="left-0"
             style={{ top: b.btnTop }}
           />

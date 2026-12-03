@@ -15,6 +15,11 @@ type Props = {
   delay?: number;
   /** Entrance animation on page load (hero) instead of on scroll. */
   intro?: boolean;
+  /** Pin the label and the arrow at fixed x positions (px from the button's left
+      edge) instead of centring them as a group. */
+  pinned?: { label: number; arrow: number };
+  /** Render a form submit <button> instead of a link. */
+  submit?: boolean;
 };
 
 export default function GoldButton({
@@ -28,32 +33,58 @@ export default function GoldButton({
   reveal,
   delay,
   intro = false,
+  pinned,
+  submit = false,
 }: Props) {
   const lg = size === "lg";
   const iconSize = lg ? 20.521 : 16.929;
 
-  return (
-    <a
-      href={href}
-      style={{ width, height: lg ? 64 : 52.8, ...style }}
-      data-reveal={reveal}
-      data-delay={delay}
-      className={`btn-gold group absolute flex items-center justify-center overflow-hidden rounded-full gold-grad ${
-        lg ? "gap-[13px]" : "gap-[4px]"
-      } ${intro ? "hero-in" : ""} ${className}`}
+  const labelEl = (
+    <span
+      style={pinned ? { left: pinned.label } : undefined}
+      className={`font-playfair font-bold uppercase text-[#061015] whitespace-pre ${
+        pinned ? "absolute top-1/2 -translate-y-1/2" : ""
+      } ${
+        lg
+          ? "text-[15.39px] leading-[20.521px] tracking-[1.539px]"
+          : "text-[12.697px] leading-[16.929px] tracking-[1.2697px]"
+      }`}
     >
-      <span
-        className={`font-playfair font-bold uppercase text-[#061015] whitespace-pre ${
-          lg
-            ? "text-[15.39px] leading-[20.521px] tracking-[1.539px]"
-            : "text-[12.697px] leading-[16.929px] tracking-[1.2697px]"
-        }`}
-      >
-        {label}
-      </span>
-      <span className="btn-arrow relative block shrink-0" style={{ width: iconSize, height: iconSize }}>
-        <Image src={`/icons/${icon}.svg`} alt="" fill unoptimized />
-      </span>
+      {label}
+    </span>
+  );
+
+  const arrowEl = (
+    <span
+      className={`btn-arrow relative block shrink-0 ${pinned ? "!absolute top-1/2 -translate-y-1/2" : ""}`}
+      style={{ width: iconSize, height: iconSize, ...(pinned ? { left: pinned.arrow } : {}) }}
+    >
+      <Image src={`/icons/${icon}.svg`} alt="" fill unoptimized />
+    </span>
+  );
+
+  const shared = {
+    style: { width, height: lg ? 64 : 52.8, ...style },
+    "data-reveal": reveal,
+    "data-delay": delay,
+    className: `btn-gold group absolute flex cursor-pointer items-center justify-center overflow-hidden rounded-full gold-grad ${
+      lg ? "gap-[13px]" : "gap-[4px]"
+    } ${intro ? "hero-in" : ""} ${className}`,
+  };
+
+  if (submit) {
+    return (
+      <button type="submit" {...shared}>
+        {labelEl}
+        {arrowEl}
+      </button>
+    );
+  }
+
+  return (
+    <a href={href} {...shared}>
+      {labelEl}
+      {arrowEl}
     </a>
   );
 }

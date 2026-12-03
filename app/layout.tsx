@@ -13,6 +13,7 @@ const montserrat = Montserrat({
   variable: "--font-montserrat-sans",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  style: ["normal", "italic"], // real italic for "The Little Tornado" in the About copy
 });
 
 const tinos = Tinos({

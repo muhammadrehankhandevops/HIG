@@ -2,9 +2,18 @@ import Image from "next/image";
 import GoldButton from "./GoldButton";
 
 /* Figma y 5543 → 6756. Local y = page y − 5543. */
-export default function Connect() {
+export default function Connect({
+  top = 5543,
+  body,
+  href = "/contact",
+}: {
+  top?: number;
+  /** Custom paragraph (written as-is, 630px wide). Omitted: the home page's capitalised copy. */
+  body?: string;
+  href?: string;
+}) {
   return (
-    <section id="contact" className="absolute left-0 top-[5543px] z-[6] h-[1213px] w-[1920px]">
+    <section id="contact" style={{ top }} className="absolute left-0 z-[6] h-[1213px] w-[1920px]">
       {/* image 31 (page y 5621) */}
       <div className="absolute left-0 top-[78px] h-[1135px] w-[1920px] overflow-hidden">
         <div className="absolute left-[-0.02%] top-[-8.62%] h-[114.98%] w-[100.04%]">
@@ -48,8 +57,14 @@ export default function Connect() {
           <br />
           With a Conversation.
         </h2>
-        <p data-reveal="up" data-delay="2" className="absolute left-[196px] top-[215px] w-[624px] text-center font-montserrat text-[19px] font-medium leading-[37px] text-body">
-          Have a question about the books or a thought to share? Connect with Hig and continue the conversation.
+        <p
+          data-reveal="up"
+          data-delay="2"
+          className={`absolute top-[215px] text-center font-montserrat text-[19px] font-medium leading-[37px] text-body ${
+            body ? "left-[196px] w-[630px] normal-case" : "left-[196px] w-[624px]"
+          }`}
+        >
+          {body ?? "Have a question about the books or a thought to share? Connect with Hig and continue the conversation."}
         </p>
         <GoldButton
           label="Get in Touch"
@@ -57,7 +72,7 @@ export default function Connect() {
           icon="arrow-2"
           reveal="zoom"
           delay={3}
-          href="mailto:hello@example.com"
+          href={href}
           className="left-[366px] top-[316px]"
         />
       </div>

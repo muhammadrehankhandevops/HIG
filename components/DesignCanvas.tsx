@@ -10,7 +10,14 @@ const DESIGN_WIDTH = 1920;
  * The CSS media rule in globals.css handles first paint; this effect keeps
  * it exact for browsers that cannot resolve `calc(100vw / 1920px)`.
  */
-export default function DesignCanvas({ children }: { children: React.ReactNode }) {
+export default function DesignCanvas({
+  children,
+  height,
+}: {
+  children: React.ReactNode;
+  /** Design height in px; defaults to the home page frame (6756). */
+  height?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,7 +33,7 @@ export default function DesignCanvas({ children }: { children: React.ReactNode }
   }, []);
 
   return (
-    <div ref={ref} className="design-canvas bg-navy">
+    <div ref={ref} className="design-canvas bg-navy" style={height ? { height } : undefined}>
       {children}
     </div>
   );

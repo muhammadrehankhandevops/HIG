@@ -2,22 +2,29 @@ import Image from "next/image";
 import Link from "next/link";
 
 const quickLinks = [
-  { label: "home", href: "#", top: 56 },
-  { label: "books", href: "#books", top: 108 },
-  { label: "about", href: "#about", top: 160 },
-  { label: "contact", href: "#contact", top: 211 },
+  { label: "Home", href: "#", top: 56 },
+  { label: "Books", href: "#books", top: 108 },
+  { label: "About", href: "/about", top: 160 },
+  { label: "Contact", href: "/contact", top: 211 },
 ];
 
 const bookLinks = [
-  { label: "Beyond the Visible", top: 56 },
-  { label: "No True Secrets", top: 108 },
-  { label: "The Little Tornado", top: 160 },
+  { label: "Beyond the Visible", href: "/beyond-the-visible", top: 56 },
+  { label: "No True Secrets", href: "/no-true-secrets", top: 108 },
+  { label: "The Little Tornado", href: "/the-little-tornado", top: 160 },
 ];
 
 /* Figma y 6218 → 6718. */
-export default function Footer() {
+export default function Footer({
+  top = 6218,
+  hrefs = {},
+}: {
+  top?: number;
+  /** Override quick-link targets by label (used on sub-pages). */
+  hrefs?: Partial<Record<string, string>>;
+}) {
   return (
-    <footer className="absolute left-[72px] top-[6218px] z-[7] h-[500px] w-[1775px] rounded-[28px]">
+    <footer style={{ top }} className="absolute left-[72px] z-[7] h-[500px] w-[1775px] rounded-[28px]">
       {/* Teal glass background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px] backdrop-blur-[11px]">
         <div className="absolute left-[-1.44%] top-[-12.2%] h-[133%] w-[102.88%]">
@@ -26,7 +33,7 @@ export default function Footer() {
       </div>
 
       {/* Logo */}
-      <Link href="#" data-reveal="up" className="logo-link absolute left-[120px] top-[53px] h-[117.662px] w-[275px]">
+      <Link href={hrefs.Home ?? "#"} data-reveal="up" className="logo-link absolute left-[120px] top-[53px] h-[117.662px] w-[275px]">
         <span className="absolute left-[143.66px] top-[28.73px] font-montserrat text-[68.408px] font-bold leading-[57.463px] text-logo whitespace-nowrap">
           HIG
         </span>
@@ -53,7 +60,7 @@ export default function Footer() {
         {quickLinks.map((l) => (
           <Link
             key={l.label}
-            href={l.href}
+            href={hrefs[l.label] ?? l.href}
             style={{ top: l.top }}
             className="foot-link absolute left-0 font-montserrat text-[22px] font-medium capitalize leading-[37px] text-body whitespace-nowrap"
           >
@@ -65,12 +72,12 @@ export default function Footer() {
       {/* Book links */}
       <div data-reveal="up" data-delay="3" className="absolute left-[1006px] top-[88px] h-[239px] w-[223px]">
         <h4 className="absolute left-0 top-0 font-playfair text-[30px] font-bold leading-[30.039px] tracking-[1.0013px] text-heading whitespace-nowrap">
-          Quick Links
+          The Books
         </h4>
         {bookLinks.map((l) => (
           <Link
             key={l.label}
-            href="#books"
+            href={l.href}
             style={{ top: l.top }}
             className="foot-link absolute left-0 font-montserrat text-[22px] font-medium capitalize leading-[37px] text-body whitespace-nowrap"
           >
@@ -120,7 +127,7 @@ export default function Footer() {
       </div>
 
       <p data-reveal="up" data-delay="5" className="absolute left-[calc(50%-155.5px)] top-[432px] font-montserrat text-[19px] font-medium capitalize leading-[37px] whitespace-nowrap gold-text">
-        © 2025 HIG | All Rights Reserved
+        © 2026 HIG | All Rights Reserved
       </p>
 
       <div className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_-2px_18px_0px_rgba(0,6,12,0.28),inset_0px_1px_3px_0px_rgba(183,220,223,0.1)]" />
