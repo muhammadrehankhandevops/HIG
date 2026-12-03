@@ -54,7 +54,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       ))}
 
       {/* Indicator dashes */}
-      <div className="absolute left-1/2 top-[1125px] flex -translate-x-1/2 items-center gap-[14px]">
+      <div className="absolute left-[965px] top-[1093px] flex -translate-x-1/2 items-center gap-[18px]">
         {slides.map((s, i) => (
           <button
             key={s.src}
@@ -62,7 +62,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             aria-label={`Show slide ${i + 1}`}
             aria-current={i === index}
             onClick={() => go(i)}
-            className={`h-[4px] w-[34px] rounded-full transition-colors duration-300 ${
+            className={`h-[3px] w-[40px] rounded-full transition-colors duration-300 ${
               i === index ? "gold-grad" : "bg-cream/35 hover:bg-cream/60"
             }`}
           />
