@@ -1,0 +1,263 @@
+name: HIG Production Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hig-production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy HIG to DigitalOcean
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      # ==============================
+      # CONFIGURE SSH
+      # ==============================
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/hig_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          chmod 600 ~/.ssh/hig_deploy
+          chmod 600 ~/.ssh/known_hosts
+
+      # ==============================
+      # PRODUCTION DEPLOYMENT
+      # ==============================
+
+      - name: Deploy application
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          ssh -i ~/.ssh/hig_deploy \
+            -p "$SSH_PORT" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            -o ServerAliveInterval=30 \
+            -o ServerAliveCountMax=3 \
+            "$SSH_USER@$SSH_HOST" 'bash -se' <<'EOF'
+
+          set -euo pipefail
+
+          cd /var/www/HIG
+
+          echo "========== PRE-DEPLOYMENT CHECK =========="
+
+          test "$(git branch --show-current)" = "main"
+          test -z "$(git status --porcelain)"
+
+          echo "========== FETCH LATEST CODE =========="
+
+          git fetch origin main
+          git merge --ff-only origin/main
+
+          echo "========== DEPLOYMENT COMMIT =========="
+
+          git log -1 --oneline
+
+          echo "========== VALIDATE DOCKER COMPOSE =========="
+
+          docker compose config --quiet
+
+          echo "========== BUILD APPLICATION =========="
+
+          docker compose build
+
+          echo "========== START APPLICATION =========="
+
+          docker compose up -d \
+            --remove-orphans \
+            --wait \
+            --wait-timeout 180
+
+          echo "========== CONTAINER STATUS =========="
+
+          docker compose ps
+
+          echo "========== LOCAL HEALTH CHECK =========="
+
+          curl -fsS --max-time 30 \
+            http://127.0.0.1:3000/ > /dev/null
+
+          echo "========== HTTPS HEALTH CHECK =========="
+
+          curl -fsS --max-time 30 \
+            https://hig.techciaga.com/ > /dev/null
+
+          echo "========== DEPLOYMENT SUCCESSFUL =========="
+
+          EOF
+
+      # ==============================
+      # PUBLIC WEBSITE VERIFICATION
+      # ==============================
+
+      - name: Verify public website
+        run: |
+          curl -fsS \
+            --retry 5 \
+            --retry-delay 5 \
+            --max-time 30 \
+            https://hig.techciaga.com/ > /dev/null
+
+          echo "HIG website is live and responding successfully."
+
+      # ==============================
+      # CLEANUP SSH CREDENTIALS
+      # ==============================
+
+      - name: Cleanup SSH credentials
+        if: always()
+        run: |
+          rm -f ~/.ssh/hig_deploy
+          rm -f ~/.ssh/known_hosts
+
+  # ==============================
+  # SLACK NOTIFICATIONS
+  # ==============================
+
+  notify:
+    name: Send Slack Notification
+    needs: deploy
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Send deployment notification
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          DEPLOY_STATUS: ${{ needs.deploy.result }}
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+
+        run: |
+          case "$DEPLOY_STATUS" in
+            success)
+              TITLE="✅ HIG Deployment Successful"
+              COLOR="#36a64f"
+              MESSAGE="Production website deployed successfully."
+              ;;
+            cancelled)
+              TITLE="⚠️ HIG Deployment Cancelled"
+              COLOR="#eab308"
+              MESSAGE="Production deployment was cancelled."
+              ;;
+            *)
+              TITLE="❌ HIG Deployment Failed"
+              COLOR="#dc2626"
+              MESSAGE="Deployment failed. Please check GitHub Actions logs."
+              ;;
+          esac
+
+          PAYLOAD=$(jq -n \
+            --arg title "$TITLE" \
+            --arg color "$COLOR" \
+            --arg message "$MESSAGE" \
+            --arg status "$DEPLOY_STATUS" \
+            --arg repo "$REPOSITORY" \
+            --arg branch "$BRANCH" \
+            --arg commit "${COMMIT:0:7}" \
+            --arg actor "$ACTOR" \
+            --arg url "$RUN_URL" \
+            --arg run "$RUN_NUMBER" \
+            '{
+              attachments: [{
+                color: $color,
+                title: $title,
+                text: $message,
+                fields: [
+                  {
+                    title: "Project",
+                    value: "HIG",
+                    short: true
+                  },
+                  {
+                    title: "Environment",
+                    value: "Production",
+                    short: true
+                  },
+                  {
+                    title: "Status",
+                    value: $status,
+                    short: true
+                  },
+                  {
+                    title: "Branch",
+                    value: $branch,
+                    short: true
+                  },
+                  {
+                    title: "Trigger Commit",
+                    value: $commit,
+                    short: true
+                  },
+                  {
+                    title: "Triggered By",
+                    value: $actor,
+                    short: true
+                  },
+                  {
+                    title: "Deployment Run",
+                    value: $run,
+                    short: true
+                  },
+                  {
+                    title: "Cloud Provider",
+                    value: "DigitalOcean",
+                    short: true
+                  },
+                  {
+                    title: "Repository",
+                    value: $repo,
+                    short: false
+                  },
+                  {
+                    title: "Website",
+                    value: "https://hig.techciaga.com",
+                    short: false
+                  }
+                ],
+                actions: [{
+                  type: "button",
+                  text: "View Deployment Logs",
+                  url: $url
+                }],
+                footer: "HIG | Techciaga DevOps"
+              }]
+            }')
+
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            -X POST \
+            -H "Content-Type: application/json" \
+            --data "$PAYLOAD" \
+            "$SLACK_WEBHOOK_URL"
+
+          echo ""
+          echo "Slack notification sent successfully."
