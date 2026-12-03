@@ -1,0 +1,129 @@
+import Image from "next/image";
+import Link from "next/link";
+
+const quickLinks = [
+  { label: "home", href: "#", top: 56 },
+  { label: "books", href: "#books", top: 108 },
+  { label: "about", href: "#about", top: 160 },
+  { label: "contact", href: "#contact", top: 211 },
+];
+
+const bookLinks = [
+  { label: "Beyond the Visible", top: 56 },
+  { label: "No True Secrets", top: 108 },
+  { label: "The Little Tornado", top: 160 },
+];
+
+/* Figma y 6218 → 6718. */
+export default function Footer() {
+  return (
+    <footer className="absolute left-[72px] top-[6218px] z-[7] h-[500px] w-[1775px] rounded-[28px]">
+      {/* Teal glass background */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px] backdrop-blur-[11px]">
+        <div className="absolute left-[-1.44%] top-[-12.2%] h-[133%] w-[102.88%]">
+          <Image src="/images/footer-glass.png" alt="" fill sizes="1826px" />
+        </div>
+      </div>
+
+      {/* Logo */}
+      <Link href="#" className="absolute left-[120px] top-[53px] h-[117.662px] w-[275px]">
+        <span className="absolute left-[143.66px] top-[28.73px] font-montserrat text-[68.408px] font-bold leading-[57.463px] text-logo whitespace-nowrap">
+          HIG
+        </span>
+        <span className="absolute left-0 top-0 h-[117.662px] w-[143.24px] overflow-clip">
+          <span className="absolute inset-[30.14%_9.76%_31.59%_9.76%]">
+            <span className="absolute inset-[-9.47%_-3.7%]">
+              <Image src="/icons/infinity-footer.svg" alt="" fill unoptimized />
+            </span>
+          </span>
+        </span>
+      </Link>
+      <p className="absolute left-[calc(50%-625.5px)] top-[131px] -translate-x-1/2 text-center font-playfair text-[15px] font-semibold capitalize leading-[90px] tracking-[7px] whitespace-nowrap gold-text">
+        AUTHOR &amp; THINKER
+      </p>
+      <p className="absolute left-[calc(50%-751.5px)] top-[205px] w-[370px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
+        Exploring the unseen connections between science, nature, and the human experience.
+      </p>
+
+      {/* Quick links */}
+      <div className="absolute left-[716px] top-[88px] h-[239px] w-[178px]">
+        <h4 className="absolute left-0 top-0 font-playfair text-[30px] font-bold leading-[30.039px] tracking-[1.0013px] text-heading whitespace-nowrap">
+          Quick Links
+        </h4>
+        {quickLinks.map((l) => (
+          <Link
+            key={l.label}
+            href={l.href}
+            style={{ top: l.top }}
+            className="absolute left-0 font-montserrat text-[22px] font-medium capitalize leading-[37px] text-body whitespace-nowrap"
+          >
+            {l.label}
+          </Link>
+        ))}
+      </div>
+
+      {/* Book links */}
+      <div className="absolute left-[1006px] top-[88px] h-[239px] w-[223px]">
+        <h4 className="absolute left-0 top-0 font-playfair text-[30px] font-bold leading-[30.039px] tracking-[1.0013px] text-heading whitespace-nowrap">
+          Quick Links
+        </h4>
+        {bookLinks.map((l) => (
+          <Link
+            key={l.label}
+            href="#books"
+            style={{ top: l.top }}
+            className="absolute left-0 font-montserrat text-[22px] font-medium capitalize leading-[37px] text-body whitespace-nowrap"
+          >
+            {l.label}
+          </Link>
+        ))}
+        <div className="absolute inset-[-3.77%_-24.66%_90.38%_109.42%] overflow-hidden">
+          <div className="absolute left-[2.74%] top-[0.7%] h-[96.93%] w-[94.61%]">
+            <Image src="/images/object-1.png" alt="" fill sizes="34px" />
+          </div>
+        </div>
+      </div>
+
+      {/* About the books */}
+      <div className="absolute left-[1320px] top-[88px] h-[239px] w-[336px]">
+        <h4 className="absolute left-0 top-0 font-playfair text-[30px] font-bold leading-[30.039px] tracking-[1.0013px] text-heading whitespace-nowrap">
+          About the Books
+        </h4>
+        <p className="absolute left-0 top-[56px] w-[362px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
+          Three books exploring the deeper connections between life, nature, and science.
+        </p>
+      </div>
+
+      {/* Divider */}
+      <div className="absolute left-1/2 top-[384px] h-[37px] w-[1529px] -translate-x-1/2 overflow-clip">
+        <div
+          className="absolute left-0 top-[24px] h-px w-[1547px]"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgba(219,170,95,0) 0%, rgba(219,170,95,0.24) 9%, rgba(219,170,95,0.48) 35%, rgba(219,170,95,0.38) 65%, rgba(255,218,154,0.7) 84%, rgba(219,170,95,0) 100%)",
+          }}
+        />
+        <div
+          className="absolute left-[206px] top-[24px] h-px w-[235px] blur-[2px]"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgba(219,170,95,0.128) 0%, rgba(219,170,95,0.288) 40%, rgba(255,191,113,0.64) 85%, rgba(219,170,95,0.16) 100%)",
+          }}
+        />
+      </div>
+
+      {/* Vector 4 */}
+      <div className="absolute left-[689.14px] top-[336px] h-[144.65px] w-[501.86px]">
+        <div className="absolute inset-[-21.85%_-6.3%]">
+          <Image src="/icons/vector-4.svg" alt="" fill unoptimized />
+        </div>
+      </div>
+
+      <p className="absolute left-[calc(50%-155.5px)] top-[432px] font-montserrat text-[19px] font-medium capitalize leading-[37px] whitespace-nowrap gold-text">
+        © 2025 HIG | All Rights Reserved
+      </p>
+
+      <div className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_-2px_18px_0px_rgba(0,6,12,0.28),inset_0px_1px_3px_0px_rgba(183,220,223,0.1)]" />
+    </footer>
+  );
+}

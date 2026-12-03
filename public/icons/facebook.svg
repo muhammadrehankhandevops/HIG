@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="bxl:facebook">
+<g id="Vector">
+<use xlink:href="#stroke0_0_29" fill="url(#paint0_linear_0_29)"/>
+<mask id="stroke1_0_29" maskUnits="userSpaceOnUse" x="6.63672" y="2.12476" width="12" height="21" fill="black">
+<rect fill="white" x="6.63672" y="2.12476" width="12" height="21"/>
+<use xlink:href="#stroke0_0_29"/>
+</mask>
+<path d="M13.9544 21.8719V13.3344H16.8346L17.2628 9.99168H13.9544V7.86251C13.9544 6.89793 14.2232 6.23751 15.6076 6.23751H17.3617V3.2573C16.5083 3.16511 15.6503 3.12095 14.7919 3.12501C12.2461 3.12501 10.4982 4.67918 10.4982 7.5323V9.98543H7.63672V13.3281H10.5044V21.8719H13.9544Z" stroke-width="0.8" stroke="url(#paint1_linear_0_29)" mask="url(#stroke1_0_29)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_29" x1="7.63672" y1="12.4983" x2="17.3617" y2="12.4983" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BF8E51"/>
+<stop offset="0.526491" stop-color="#F8D193"/>
+<stop offset="1" stop-color="#C39454"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_29" x1="7.63672" y1="12.4983" x2="17.3617" y2="12.4983" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BF8E51"/>
+<stop offset="0.526491" stop-color="#F8D193"/>
+<stop offset="1" stop-color="#C39454"/>
+</linearGradient>
+<path id="stroke0_0_29" d="M13.9544 21.8719V13.3344H16.8346L17.2628 9.99168H13.9544V7.86251C13.9544 6.89793 14.2232 6.23751 15.6076 6.23751H17.3617V3.2573C16.5083 3.16511 15.6503 3.12095 14.7919 3.12501C12.2461 3.12501 10.4982 4.67918 10.4982 7.5323V9.98543H7.63672V13.3281H10.5044V21.8719H13.9544Z"/>
+</defs>
+</svg>

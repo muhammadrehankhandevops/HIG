@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-playfair: var(--font-playfair-display);
+  --font-montserrat: var(--font-montserrat-sans);
+  --font-tinos: var(--font-tinos-serif);
+  --font-inter: var(--font-inter-sans);
+
+  --color-navy: #00111b;
+  --color-heading: #edb66b;
+  --color-body: #f9f3dc;
+  --color-cream: #fff5cf;
+  --color-logo: #fbebcf;
+  --color-gold: #bf8e51;
+}
+
+html,
+body {
+  background: #00111b;
+  color: #f9f3dc;
+  margin: 0;
+}
+
+/* Gold gradient used for buttons, accents and gradient text */
+@utility gold-grad {
+  background-image: linear-gradient(90deg, #bf8e51 0%, #f8d193 52.649%, #c39454 100%);
+}
+
+@utility gold-text {
+  background-image: linear-gradient(90deg, #bf8e51 0%, #f8d193 52.649%, #c39454 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted glass card background */
+@utility glass-grad {
+  background-image: linear-gradient(
+    180deg,
+    rgba(24, 48, 55, 0.91) 0%,
+    rgba(1, 23, 32, 0.88) 43%,
+    rgba(2, 23, 31, 0.9) 76%,
+    rgba(30, 49, 54, 0.92) 100%
+  );
+}
+
+/* The Figma frame is 1920 x 6756. The canvas keeps that geometry and is
+   scaled down to fit narrower viewports (see components/DesignCanvas.tsx). */
+.design-canvas {
+  position: relative;
+  width: 1920px;
+  height: 6756px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+@media (max-width: 1919px) {
+  .design-canvas {
+    zoom: calc(100vw / 1920px);
+  }
+}

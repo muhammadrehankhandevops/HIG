@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="51" viewBox="0 0 56 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="open-book">
+<path id="Vector" d="M28 9.5C21 5.7 13.5 4 6 4C4.9 4 4 4.9 4 6V40C4 41.1 4.9 42 6 42C14 41.5 21.5 43.3 28 47C34.5 43.3 42 41.5 50 42C51.1 42 52 41.1 52 40V6C52 4.9 51.1 4 50 4C42.5 4 35 5.7 28 9.5Z" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_4)"/>
+<path id="Vector_2" d="M28 9.5V47" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_0_4)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="4" y1="25.5" x2="52" y2="25.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BF8E51"/>
+<stop offset="0.526491" stop-color="#F8D193"/>
+<stop offset="1" stop-color="#C39454"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_4" x1="28" y1="28.25" x2="29" y2="28.25" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BF8E51"/>
+<stop offset="0.526491" stop-color="#F8D193"/>
+<stop offset="1" stop-color="#C39454"/>
+</linearGradient>
+</defs>
+</svg>
