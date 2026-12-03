@@ -26,7 +26,7 @@ export default function Footer() {
       </div>
 
       {/* Logo */}
-      <Link href="#" className="absolute left-[120px] top-[53px] h-[117.662px] w-[275px]">
+      <Link href="#" data-reveal="up" className="logo-link absolute left-[120px] top-[53px] h-[117.662px] w-[275px]">
         <span className="absolute left-[143.66px] top-[28.73px] font-montserrat text-[68.408px] font-bold leading-[57.463px] text-logo whitespace-nowrap">
           HIG
         </span>
@@ -38,15 +38,15 @@ export default function Footer() {
           </span>
         </span>
       </Link>
-      <p className="absolute left-[calc(50%-625.5px)] top-[131px] -translate-x-1/2 text-center font-playfair text-[15px] font-semibold capitalize leading-[90px] tracking-[7px] whitespace-nowrap gold-text">
+      <p data-reveal="up" data-delay="1" className="absolute left-[calc(50%-625.5px)] top-[131px] -translate-x-1/2 text-center font-playfair text-[15px] font-semibold capitalize leading-[90px] tracking-[7px] whitespace-nowrap gold-text">
         AUTHOR &amp; THINKER
       </p>
-      <p className="absolute left-[calc(50%-751.5px)] top-[205px] w-[370px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
+      <p data-reveal="up" data-delay="2" className="absolute left-[calc(50%-751.5px)] top-[205px] w-[370px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
         Exploring the unseen connections between science, nature, and the human experience.
       </p>
 
       {/* Quick links */}
-      <div className="absolute left-[716px] top-[88px] h-[239px] w-[178px]">
+      <div data-reveal="up" data-delay="2" className="absolute left-[716px] top-[88px] h-[239px] w-[178px]">
         <h4 className="absolute left-0 top-0 font-playfair text-[30px] font-bold leading-[30.039px] tracking-[1.0013px] text-heading whitespace-nowrap">
           Quick Links
         </h4>
@@ -55,7 +55,7 @@ export default function Footer() {
             key={l.label}
             href={l.href}
             style={{ top: l.top }}
-            className="absolute left-0 font-montserrat text-[22px] font-medium capitalize leading-[37px] text-body whitespace-nowrap"
+            className="foot-link absolute left-0 font-montserrat text-[22px] font-medium capitalize leading-[37px] text-body whitespace-nowrap"
           >
             {l.label}
           </Link>
@@ -63,7 +63,7 @@ export default function Footer() {
       </div>
 
       {/* Book links */}
-      <div className="absolute left-[1006px] top-[88px] h-[239px] w-[223px]">
+      <div data-reveal="up" data-delay="3" className="absolute left-[1006px] top-[88px] h-[239px] w-[223px]">
         <h4 className="absolute left-0 top-0 font-playfair text-[30px] font-bold leading-[30.039px] tracking-[1.0013px] text-heading whitespace-nowrap">
           Quick Links
         </h4>
@@ -72,12 +72,12 @@ export default function Footer() {
             key={l.label}
             href="#books"
             style={{ top: l.top }}
-            className="absolute left-0 font-montserrat text-[22px] font-medium capitalize leading-[37px] text-body whitespace-nowrap"
+            className="foot-link absolute left-0 font-montserrat text-[22px] font-medium capitalize leading-[37px] text-body whitespace-nowrap"
           >
             {l.label}
           </Link>
         ))}
-        <div className="absolute inset-[-3.77%_-24.66%_90.38%_109.42%] overflow-hidden">
+        <div className="twinkle absolute inset-[-3.77%_-24.66%_90.38%_109.42%] overflow-hidden">
           <div className="absolute left-[2.74%] top-[0.7%] h-[96.93%] w-[94.61%]">
             <Image src="/images/object-1.png" alt="" fill sizes="34px" />
           </div>
@@ -85,7 +85,7 @@ export default function Footer() {
       </div>
 
       {/* About the books */}
-      <div className="absolute left-[1320px] top-[88px] h-[239px] w-[336px]">
+      <div data-reveal="up" data-delay="4" className="absolute left-[1320px] top-[88px] h-[239px] w-[336px]">
         <h4 className="absolute left-0 top-0 font-playfair text-[30px] font-bold leading-[30.039px] tracking-[1.0013px] text-heading whitespace-nowrap">
           About the Books
         </h4>
@@ -119,7 +119,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="absolute left-[calc(50%-155.5px)] top-[432px] font-montserrat text-[19px] font-medium capitalize leading-[37px] whitespace-nowrap gold-text">
+      <p data-reveal="up" data-delay="5" className="absolute left-[calc(50%-155.5px)] top-[432px] font-montserrat text-[19px] font-medium capitalize leading-[37px] whitespace-nowrap gold-text">
         © 2025 HIG | All Rights Reserved
       </p>
 

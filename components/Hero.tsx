@@ -23,7 +23,7 @@ function HeroText({ asH1 = false }: { asH1?: boolean }) {
   const Heading = asH1 ? "h1" : "div";
   return (
     <>
-      <Heading className="absolute left-[202px] top-[250px] font-playfair text-[85px] font-normal capitalize leading-[90px] text-cream whitespace-nowrap">
+      <Heading className="hero-in absolute left-[202px] top-[250px] font-playfair text-[85px] font-normal capitalize leading-[90px] text-cream whitespace-nowrap">
         Look Beyond
         <br />
         What You See
@@ -31,7 +31,7 @@ function HeroText({ asH1 = false }: { asH1?: boolean }) {
         <span className="italic text-heading">Discover the Whole.</span>
       </Heading>
 
-      <p className="absolute left-[202px] top-[545px] w-[622px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
+      <p data-delay="2" className="hero-in absolute left-[202px] top-[545px] w-[622px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
         Exploring the unseen connections between science, nature, and the human
         experience through the writings of Hig, inviting readers to look beyond
         the ordinary and discover a deeper understanding of the world around us.
@@ -42,12 +42,15 @@ function HeroText({ asH1 = false }: { asH1?: boolean }) {
         width={284}
         icon="arrow"
         href="#books"
+        intro
+        delay={3}
         className="left-[202px] top-[719px]"
       />
 
       <a
         href="#about"
-        className="absolute left-[515px] top-[719px] flex h-[64px] w-[248px] items-center justify-center rounded-full border-[1.283px] border-solid border-gold font-inter text-[15.39px] font-bold uppercase leading-[20.521px] tracking-[1.539px] text-gold whitespace-nowrap"
+        data-delay="4"
+        className="hero-in btn-outline absolute left-[515px] top-[719px] flex h-[64px] w-[248px] items-center justify-center rounded-full border-[1.283px] border-solid border-gold font-inter text-[15.39px] font-bold uppercase leading-[20.521px] tracking-[1.539px] text-gold whitespace-nowrap"
       >
         About the Author
       </a>

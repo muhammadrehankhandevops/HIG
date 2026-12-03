@@ -10,6 +10,11 @@ type Props = {
   icon?: "arrow" | "arrow-2" | "arrow-sm";
   href?: string;
   style?: React.CSSProperties;
+  /** Scroll-reveal variant (see globals.css / ScrollReveal) and stagger step 1-6. */
+  reveal?: "up" | "left" | "right" | "zoom";
+  delay?: number;
+  /** Entrance animation on page load (hero) instead of on scroll. */
+  intro?: boolean;
 };
 
 export default function GoldButton({
@@ -20,6 +25,9 @@ export default function GoldButton({
   icon = "arrow",
   href = "#",
   style,
+  reveal,
+  delay,
+  intro = false,
 }: Props) {
   const lg = size === "lg";
   const iconSize = lg ? 20.521 : 16.929;
@@ -28,9 +36,11 @@ export default function GoldButton({
     <a
       href={href}
       style={{ width, height: lg ? 64 : 52.8, ...style }}
-      className={`absolute flex items-center justify-center rounded-full gold-grad ${
+      data-reveal={reveal}
+      data-delay={delay}
+      className={`btn-gold group absolute flex items-center justify-center overflow-hidden rounded-full gold-grad ${
         lg ? "gap-[13px]" : "gap-[4px]"
-      } ${className}`}
+      } ${intro ? "hero-in" : ""} ${className}`}
     >
       <span
         className={`font-playfair font-bold uppercase text-[#061015] whitespace-pre ${
@@ -41,7 +51,7 @@ export default function GoldButton({
       >
         {label}
       </span>
-      <span className="relative block shrink-0" style={{ width: iconSize, height: iconSize }}>
+      <span className="btn-arrow relative block shrink-0" style={{ width: iconSize, height: iconSize }}>
         <Image src={`/icons/${icon}.svg`} alt="" fill unoptimized />
       </span>
     </a>

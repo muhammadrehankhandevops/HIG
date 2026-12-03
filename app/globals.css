@@ -59,3 +59,169 @@ body {
     zoom: calc(100vw / 1920px);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Stagger steps, shared by scroll-reveal and the hero intro */
+[data-delay="1"] { --reveal-delay: 120ms; }
+[data-delay="2"] { --reveal-delay: 240ms; }
+[data-delay="3"] { --reveal-delay: 360ms; }
+[data-delay="4"] { --reveal-delay: 480ms; }
+[data-delay="5"] { --reveal-delay: 600ms; }
+[data-delay="6"] { --reveal-delay: 720ms; }
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translate3d(0, 44px, 0); }
+}
+@keyframes reveal-left {
+  from { opacity: 0; transform: translate3d(-70px, 0, 0); }
+}
+@keyframes reveal-right {
+  from { opacity: 0; transform: translate3d(70px, 0, 0); }
+}
+@keyframes reveal-zoom {
+  from { opacity: 0; transform: translate3d(0, 34px, 0) scale(0.97); }
+}
+@keyframes nav-in {
+  from { opacity: 0; transform: translate3d(0, -22px, 0); }
+}
+
+/* Scroll reveal: ScrollReveal.tsx adds .anim-ready to <html> and .is-visible to
+   each [data-reveal] element as it enters the viewport. `backwards` fill means
+   the element returns to its normal styles afterwards, so hover effects on the
+   same element keep working. */
+html.anim-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+}
+html.anim-ready [data-reveal].is-visible {
+  animation: reveal-up 1s var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+html.anim-ready [data-reveal="left"].is-visible { animation-name: reveal-left; }
+html.anim-ready [data-reveal="right"].is-visible { animation-name: reveal-right; }
+html.anim-ready [data-reveal="zoom"].is-visible { animation-name: reveal-zoom; animation-duration: 1.2s; }
+
+/* Hero text + navbar: play once on page load (pure CSS, no JS needed) */
+.hero-in {
+  animation: reveal-up 1.1s var(--ease-out) calc(250ms + var(--reveal-delay, 0ms)) backwards;
+}
+.nav-in {
+  animation: nav-in 0.9s var(--ease-out) backwards;
+}
+
+/* Ambient loops */
+@keyframes float-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -9px, 0); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(18deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.6deg); }
+}
+.float-slow { animation: float-y 6s ease-in-out infinite; }
+.twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+.sway { animation: sway 7s ease-in-out infinite; transform-origin: 100% 100%; }
+
+/* Gold buttons: lift, glow, light sweep, arrow nudge */
+.btn-gold {
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, filter 0.35s ease;
+}
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.85s var(--ease-out);
+}
+.btn-gold:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px -8px rgba(237, 182, 107, 0.6);
+}
+.btn-gold:hover::after { transform: translateX(130%); }
+.btn-gold:active { transform: translateY(-1px) scale(0.985); }
+.btn-arrow { transition: transform 0.35s var(--ease-out); }
+.btn-gold:hover .btn-arrow { transform: translateX(6px); }
+
+/* Outline button */
+.btn-outline {
+  transition: transform 0.35s var(--ease-out), background-color 0.35s ease, color 0.35s ease,
+    border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.btn-outline:hover {
+  transform: translateY(-3px);
+  background-color: rgba(237, 182, 107, 0.14);
+  border-color: #edb66b;
+  color: #f8d193;
+  box-shadow: 0 12px 28px -10px rgba(237, 182, 107, 0.5);
+}
+.btn-outline:active { transform: translateY(-1px) scale(0.985); }
+
+/* Navbar */
+.nav-link {
+  transition: color 0.3s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #bf8e51, #f8d193, #c39454);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+.nav-link:hover { color: #edb66b; }
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+.social-btn {
+  transition: transform 0.35s var(--ease-out), border-color 0.3s ease, background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.social-btn:hover {
+  transform: translateY(-3px);
+  border-color: #edb66b;
+  background-color: rgba(237, 182, 107, 0.14);
+  box-shadow: 0 8px 18px -6px rgba(237, 182, 107, 0.55);
+}
+
+.logo-link { transition: transform 0.4s var(--ease-out), filter 0.4s ease; }
+.logo-link:hover { transform: scale(1.04); filter: drop-shadow(0 0 14px rgba(237, 182, 107, 0.35)); }
+
+/* Footer links */
+.foot-link { transition: color 0.3s ease, transform 0.35s var(--ease-out); }
+.foot-link:hover { color: #edb66b; transform: translateX(8px); }
+
+/* Photo with slow zoom on hover */
+.photo-zoom img { transition: transform 1.4s var(--ease-out); }
+.photo-zoom:hover img { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.anim-ready [data-reveal]:not(.is-visible) { opacity: 1; }
+}

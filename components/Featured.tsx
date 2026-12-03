@@ -35,6 +35,7 @@ export default function Featured() {
         height={IMG_H}
         sizes="1920px"
         draggable={false}
+        data-reveal="zoom"
         className="pointer-events-none absolute left-0 max-w-none"
         style={{ top: IMG_TOP, WebkitMaskImage: mask, maskImage: mask }}
       />

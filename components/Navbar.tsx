@@ -16,9 +16,9 @@ const socials = [
 
 export default function Navbar() {
   return (
-    <header className="absolute left-[196px] top-[45px] z-[4] h-[42px] w-[1532px]">
+    <header className="nav-in absolute left-[196px] top-[45px] z-[4] h-[42px] w-[1532px]">
       {/* Logo */}
-      <Link href="#" className="absolute left-0 top-[-18px] h-[86px] w-[201px]">
+      <Link href="#" className="logo-link absolute left-0 top-[-18px] h-[86px] w-[201px]">
         <span className="absolute left-[105px] top-[21px] font-montserrat text-[50px] font-bold leading-[42px] text-logo whitespace-nowrap">
           HIG
         </span>
@@ -38,7 +38,8 @@ export default function Navbar() {
             key={l.label}
             href={l.href}
             style={{ left: l.left }}
-            className={`absolute top-0 font-montserrat text-[23px] font-semibold capitalize leading-[30.024px] whitespace-nowrap ${
+            aria-current={l.active ? "page" : undefined}
+            className={`nav-link absolute top-0 font-montserrat text-[23px] font-semibold capitalize leading-[30.024px] whitespace-nowrap ${
               l.active ? "text-heading" : "text-cream"
             }`}
           >
@@ -55,7 +56,7 @@ export default function Navbar() {
             href="#"
             aria-label={s.name}
             style={{ left: i * 49.5 + s.left }}
-            className={`absolute top-0 size-[40px] rounded-full ${s.border} border-solid border-cream`}
+            className={`social-btn absolute top-0 size-[40px] rounded-full ${s.border} border-solid border-cream`}
           >
             <span
               className="absolute block"

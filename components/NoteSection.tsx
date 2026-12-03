@@ -23,19 +23,19 @@ export default function NoteSection() {
 
       {/* Frame 19 (page 185, 1248) */}
       <div className="pointer-events-auto absolute left-[185px] top-[154px] h-[800px] w-[1543px]">
-        <p className="absolute left-[6px] top-0 font-montserrat text-[30px] font-bold capitalize leading-[37px] whitespace-nowrap gold-text">
+        <p data-reveal="left" className="absolute left-[6px] top-0 font-montserrat text-[30px] font-bold capitalize leading-[37px] whitespace-nowrap gold-text">
           A Note Before the Books
         </p>
-        <p className="absolute left-[645px] top-0 font-montserrat text-[25px] font-medium capitalize leading-[37px] text-heading whitespace-nowrap">
+        <p data-reveal="up" data-delay="1" className="absolute left-[645px] top-0 font-montserrat text-[25px] font-medium capitalize leading-[37px] text-heading whitespace-nowrap">
           Life is more deeply connected than it first appears.
         </p>
-        <p className="absolute left-[645px] top-[37px] w-[942px] font-playfair text-[50px] font-normal capitalize leading-[90px] text-cream whitespace-pre-wrap">
+        <p data-reveal="up" data-delay="2" className="absolute left-[645px] top-[37px] w-[942px] font-playfair text-[50px] font-normal capitalize leading-[90px] text-cream whitespace-pre-wrap">
           {"Through science, nature, and everyday experiences, Hig invites us to look beyond the familiar and discover  the "}
           <span className="font-semibold italic text-heading">quiet wholeness of things.</span>
         </p>
 
         {/* Book icon */}
-        <div className="absolute left-[638px] top-[547px] h-[87px] w-[106px] overflow-clip">
+        <div data-reveal="zoom" data-delay="2" className="absolute left-[638px] top-[547px] h-[87px] w-[106px] overflow-clip">
           <div className="absolute inset-[19.54%_33.96%_31.03%_20.75%]">
             <div className="absolute inset-[-9.3%_-8.33%]">
               <Image src="/icons/open-book.svg" alt="" fill unoptimized />
@@ -44,7 +44,7 @@ export default function NoteSection() {
         </div>
 
         {/* Orbit icon */}
-        <div className="absolute left-[1120px] top-[540px] h-[88.226px] w-[89px] overflow-clip">
+        <div data-reveal="zoom" data-delay="3" className="absolute left-[1120px] top-[540px] h-[88.226px] w-[89px] overflow-clip">
           <div className="absolute inset-[16.67%_17.39%_20.17%_20%]">
             <div className="absolute inset-[-6.73%_-6.94%_-6.94%_-6.73%]">
               <Image src="/icons/orbit.svg" alt="" fill unoptimized />
@@ -67,21 +67,21 @@ export default function NoteSection() {
           </div>
         </div>
 
-        <h3 className="absolute left-[647px] top-[621px] font-playfair text-[40px] font-medium capitalize leading-[90px] text-heading whitespace-nowrap">
+        <h3 data-reveal="up" data-delay="3" className="absolute left-[647px] top-[621px] font-playfair text-[40px] font-medium capitalize leading-[90px] text-heading whitespace-nowrap">
           A Connected World
         </h3>
-        <h3 className="absolute left-[1146px] top-[621px] font-playfair text-[40px] font-medium capitalize leading-[90px] text-heading whitespace-nowrap">
+        <h3 data-reveal="up" data-delay="4" className="absolute left-[1146px] top-[621px] font-playfair text-[40px] font-medium capitalize leading-[90px] text-heading whitespace-nowrap">
           A Deeper Perspective
         </h3>
-        <p className="absolute left-[647px] top-[710px] w-[423px] font-montserrat text-[19px] font-medium capitalize leading-[30px] text-body">
+        <p data-reveal="up" data-delay="4" className="absolute left-[647px] top-[710px] w-[423px] font-montserrat text-[19px] font-medium capitalize leading-[30px] text-body">
           Exploring the unseen relationships between nature, science, and human existence.
         </p>
-        <p className="absolute left-[1146px] top-[710px] w-[393px] font-montserrat text-[19px] font-medium capitalize leading-[30px] text-body">
+        <p data-reveal="up" data-delay="5" className="absolute left-[1146px] top-[710px] w-[393px] font-montserrat text-[19px] font-medium capitalize leading-[30px] text-body">
           Thoughtful reflections that encourage curiosity, understanding, and inner peace.
         </p>
 
         {/* Photo */}
-        <div className="absolute left-0 top-[78px] h-[722px] w-[566px] overflow-hidden rounded-[20px] border border-solid border-heading">
+        <div data-reveal="left" className="photo-zoom absolute left-0 top-[78px] h-[722px] w-[566px] overflow-hidden rounded-[20px] border border-solid border-heading">
           <Image src="/images/note-photo.png" alt="Open notebook with a fountain pen" fill sizes="566px" className="object-cover" />
         </div>
       </div>

@@ -18,17 +18,17 @@ export default function Connect() {
         </div>
       </div>
       {/* Sparkle objects */}
-      <div className="absolute left-[405px] top-[234px] h-[32px] w-[34px] overflow-hidden">
+      <div className="twinkle absolute left-[405px] top-[234px] h-[32px] w-[34px] overflow-hidden">
         <div className="absolute left-[2.74%] top-[0.7%] h-[96.93%] w-[94.61%]">
           <Image src="/images/object-1.png" alt="" fill sizes="34px" />
         </div>
       </div>
-      <div className="absolute left-[1656px] top-[551px] h-[32px] w-[34px] overflow-hidden">
+      <div style={{ animationDelay: "1.2s" }} className="twinkle absolute left-[1656px] top-[551px] h-[32px] w-[34px] overflow-hidden">
         <div className="absolute left-[2.74%] top-[0.7%] h-[96.93%] w-[94.61%]">
           <Image src="/images/object-1.png" alt="" fill sizes="34px" />
         </div>
       </div>
-      <div className="absolute left-[1553px] top-[198px] h-[52px] w-[53px] overflow-hidden">
+      <div style={{ animationDelay: "2.2s" }} className="twinkle absolute left-[1553px] top-[198px] h-[52px] w-[53px] overflow-hidden">
         <div className="absolute left-[1.44%] top-[1.89%] h-[97.2%] w-[97.54%]">
           <Image src="/images/object-2.png" alt="" fill sizes="53px" />
         </div>
@@ -40,21 +40,23 @@ export default function Connect() {
 
       {/* Frame 18 — copy (page 462, 5762) */}
       <div className="absolute left-[462px] top-[219px] h-[380px] w-[1015px] capitalize">
-        <p className="absolute left-[405px] top-0 font-montserrat text-[25px] font-semibold leading-[37px] whitespace-nowrap gold-text">
+        <p data-reveal="up" className="absolute left-[405px] top-0 font-montserrat text-[25px] font-semibold leading-[37px] whitespace-nowrap gold-text">
           LET’S CONNECT
         </p>
-        <h2 className="absolute left-0 top-[37px] w-[1015px] text-center font-playfair text-[70px] font-semibold leading-[80px] text-heading">
+        <h2 data-reveal="up" data-delay="1" className="absolute left-0 top-[37px] w-[1015px] text-center font-playfair text-[70px] font-semibold leading-[80px] text-heading">
           Every Great Connection Begins
           <br />
           With a Conversation.
         </h2>
-        <p className="absolute left-[196px] top-[215px] w-[624px] text-center font-montserrat text-[19px] font-medium leading-[37px] text-body">
+        <p data-reveal="up" data-delay="2" className="absolute left-[196px] top-[215px] w-[624px] text-center font-montserrat text-[19px] font-medium leading-[37px] text-body">
           Have a question about the books or a thought to share? Connect with Hig and continue the conversation.
         </p>
         <GoldButton
           label="Get in Touch"
           width={236}
           icon="arrow-2"
+          reveal="zoom"
+          delay={3}
           href="mailto:hello@example.com"
           className="left-[366px] top-[316px]"
         />

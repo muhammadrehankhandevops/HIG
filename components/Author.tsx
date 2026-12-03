@@ -29,23 +29,23 @@ export default function Author() {
 
       {/* Frame 16 — author copy (page 1003, 3553) */}
       <div className="absolute left-[1003px] top-[492px] h-[691px] w-[740px]">
-        <p className="absolute left-0 top-0 font-montserrat text-[25px] font-semibold capitalize leading-[37px] whitespace-nowrap gold-text">
+        <p data-reveal="up" className="absolute left-0 top-0 font-montserrat text-[25px] font-semibold capitalize leading-[37px] whitespace-nowrap gold-text">
           MEET THE AUTHOR
         </p>
-        <h2 className="absolute left-0 top-[42px] w-[673px] font-playfair text-[70px] font-bold capitalize leading-[90px] text-heading">
+        <h2 data-reveal="up" data-delay="1" className="absolute left-0 top-[42px] w-[673px] font-playfair text-[70px] font-bold capitalize leading-[90px] text-heading">
           The Mind Behind <span className="italic">the Books.</span>
         </h2>
-        <p className="absolute left-0 top-[240px] w-[712px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
+        <p data-reveal="up" data-delay="2" className="absolute left-0 top-[240px] w-[712px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
           Hig is a longtime Tallahassee resident, Florida State University alumnus, and amateur philosopher-mechanic.
         </p>
-        <p className="absolute left-0 top-[328px] w-[740px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
+        <p data-reveal="up" data-delay="3" className="absolute left-0 top-[328px] w-[740px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
           For the past three decades, he has explored the connections between subatomic physics, natural patterns, and
           the human condition. Through his writings, he invites readers to question familiar perspectives and discover
           the deeper connections that shape our everyday existence.
         </p>
 
         {/* Frame 8 — 30+ */}
-        <div className="absolute left-0 top-[491px] h-[90px] w-[659px]">
+        <div data-reveal="up" className="absolute left-0 top-[491px] h-[90px] w-[659px]">
           <p className="absolute left-0 top-0 font-playfair text-[70px] font-bold capitalize leading-[90px] text-heading whitespace-nowrap">
             30+
           </p>
@@ -64,7 +64,7 @@ export default function Author() {
         </div>
 
         {/* Frame 9 — Leaf */}
-        <div className="absolute left-[4px] top-[622px] h-[69px] w-[273px]">
+        <div data-reveal="up" data-delay="2" className="absolute left-[4px] top-[622px] h-[69px] w-[273px]">
           <div className="absolute left-0 top-1/2 h-[59px] w-[63px] -translate-y-1/2">
             <div className="absolute left-0 top-0 h-[65.487px] w-[63px] overflow-clip">
               <div className="absolute inset-[10.13%_10.52%_24.05%_23.69%]">
@@ -83,7 +83,7 @@ export default function Author() {
         </div>
 
         {/* Frame 10 — Infinity */}
-        <div className="absolute left-[311px] top-[622px] h-[69px] w-[277px]">
+        <div data-reveal="up" data-delay="3" className="absolute left-[311px] top-[622px] h-[69px] w-[277px]">
           <div className="absolute left-0 top-1/2 h-[69px] w-[84px] -translate-y-1/2 overflow-clip">
             <div className="absolute inset-[30.14%_9.76%_31.59%_9.76%]">
               <div className="absolute inset-[-7.2%_-2.81%]">
@@ -104,9 +104,11 @@ export default function Author() {
       <div className="absolute left-[334px] top-[58px] h-[156px] w-[965px] bg-[#01131c] blur-[75px]" />
 
       {/* Book captions (Frames 5, 6, 7) */}
-      {books.map((b) => (
+      {books.map((b, i) => (
         <div
           key={b.title}
+          data-reveal="up"
+          data-delay={i + 1}
           style={{ left: b.left, top: b.top, height: b.h }}
           className="absolute w-[390px]"
         >
