@@ -45,7 +45,7 @@ function Author() {
       <div className="pointer-events-none absolute -left-24 bottom-0 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(30,90,140,0.25),transparent)]" />
       <div className="relative mx-auto grid max-w-[1100px] gap-9 md:grid-cols-[5fr_6fr] md:items-center md:gap-14">
         <div data-reveal="up" className="photo-zoom relative mx-auto aspect-[566/626] w-full max-w-[420px] overflow-hidden rounded-[22px] border border-solid border-heading/60 md:max-w-none">
-          <Image src="/images/m/author.webp" alt="Hig, the author, holding an open book" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" />
+          <Image src="/images/m/note.webp" alt="An open notebook and a fountain pen on a sunlit desk" fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" />
         </div>
         <div>
           <p data-reveal="up" className="font-montserrat text-[clamp(18px,4.8vw,25px)] font-semibold uppercase gold-text">

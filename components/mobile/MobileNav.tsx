@@ -9,14 +9,8 @@ export type NavLabel = "Home" | "About" | "Books" | "Contact";
 const links: { label: NavLabel; href: string }[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Books", href: "/#m-books" },
+  { label: "Books", href: "/books" },
   { label: "Contact", href: "/contact" },
-];
-
-const socials = [
-  { name: "twitter", size: 17 },
-  { name: "facebook", size: 22 },
-  { name: "instagram", size: 19 },
 ];
 
 /* The logo from the desktop navbar, scaled down (frame 201 x 86 at 0.52). */
@@ -127,21 +121,6 @@ export default function MobileNav({ active }: { active?: NavLabel }) {
             </Link>
           ))}
         </nav>
-        <div style={{ "--i": 4 } as React.CSSProperties} className="m-menu-item mt-10 flex gap-3">
-          {socials.map((s) => (
-            <a
-              key={s.name}
-              href="#"
-              aria-label={s.name}
-              tabIndex={open ? 0 : -1}
-              className="social-btn relative flex size-[46px] items-center justify-center rounded-full border border-solid border-cream"
-            >
-              <span className="relative block" style={{ width: s.size, height: s.size }}>
-                <Image src={`/icons/${s.name}.svg`} alt="" fill unoptimized />
-              </span>
-            </a>
-          ))}
-        </div>
       </div>
     </>
   );

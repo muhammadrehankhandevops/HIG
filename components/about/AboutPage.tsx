@@ -11,7 +11,7 @@ import MobileAbout from "../mobile/MobileAbout";
 
 /* "About Hig / Author profile", Figma frame 126:2, 1920 × 5150. */
 export default function AboutPage() {
-  const hrefs = { Home: "/", About: "/about", Books: "#books", Contact: "/contact" };
+  const hrefs = { Home: "/", About: "/about", Books: "/books", Contact: "/contact" };
 
   return (
     <>

@@ -27,12 +27,12 @@ export default function BookPage({ slug }: { slug: BookSlug }) {
 
         <Navbar
           active="Books"
-          hrefs={{ Home: "/", About: "/about", Books: "#books", Contact: "/contact" }}
+          hrefs={{ Home: "/", About: "/about", Books: "/books", Contact: "/contact" }}
         />
 
         {/* Contact frame starts at y 5080; Connect's own origin is 78px above it. */}
         <Connect top={5002} />
-        <Footer top={5677} hrefs={{ Home: "/", About: "/about", Books: "#books" }} />
+        <Footer top={5677} hrefs={{ Home: "/", About: "/about", Books: "/books" }} />
       </DesignCanvas>
     </main>
     <MobileBookPage slug={slug} />

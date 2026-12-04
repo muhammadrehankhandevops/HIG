@@ -16,8 +16,21 @@ export default function Author() {
       {/* image 25 (page y 3368) */}
       <div className="absolute left-0 top-[307px] h-[1043px] w-[1920px] overflow-hidden">
         <div className="absolute left-0 top-[1.81%] h-[98.21%] w-full">
-          <Image src="/images/section-bg.png" alt="Hig, the author, holding an open book" fill sizes="1920px" className="object-cover" />
+          <Image src="/images/section-bg-frame.png" alt="" fill sizes="1920px" className="object-cover" />
         </div>
+      </div>
+      {/* Photo inside the glowing frame of image 25 (frame: x 183 → 829, y 486 → 1196) */}
+      <div
+        data-reveal="left"
+        className="photo-zoom absolute left-[191px] top-[494px] h-[697px] w-[632px] overflow-hidden rounded-[54px]"
+      >
+        <Image
+          src="/images/note-photo.png"
+          alt="An open notebook and a fountain pen on a sunlit desk"
+          fill
+          sizes="632px"
+          className="object-cover"
+        />
       </div>
       {/* Rectangle 16 / 17 glows */}
       <div className="absolute left-[-108px] top-[266px] h-[112px] w-[2136px] blur-[50px]">

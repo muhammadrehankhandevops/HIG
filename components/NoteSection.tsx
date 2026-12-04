@@ -7,7 +7,7 @@ export default function NoteSection() {
       {/* image 25 (page y 1155) */}
       <div className="absolute left-0 top-[61px] h-[1043px] w-[1920px] overflow-hidden">
         <div className="absolute left-0 top-[1.81%] h-[98.21%] w-full">
-          <Image src="/images/section-bg.png" alt="" fill sizes="1920px" className="object-cover" />
+          <Image src="/images/section-bg-clean.png" alt="" fill sizes="1920px" className="object-cover" />
         </div>
       </div>
       {/* Rectangle 12 — fade from hero */}

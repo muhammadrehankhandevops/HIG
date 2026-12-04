@@ -8,7 +8,7 @@ import MobileContact from "../mobile/MobileContact";
 
 /* "Contact Hig / Reader enquiries", Figma frame 142:2, 1920 × 2670. */
 export default function ContactPage() {
-  const hrefs = { Home: "/", About: "/about", Books: "/#books", Contact: "/contact" };
+  const hrefs = { Home: "/", About: "/about", Books: "/books", Contact: "/contact" };
 
   return (
     <>

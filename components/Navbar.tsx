@@ -6,14 +6,8 @@ type LinkLabel = "Home" | "About" | "Books" | "Contact";
 const links: { label: LinkLabel; href: string; left: number }[] = [
   { label: "Home", href: "#", left: 0 },
   { label: "About", href: "/about", left: 156.19 },
-  { label: "Books", href: "#books", left: 312.1 },
+  { label: "Books", href: "/books", left: 312.1 },
   { label: "Contact", href: "/contact", left: 466.9 },
-];
-
-const socials = [
-  { name: "twitter", left: 0.2, iconLeft: 9.8, iconTop: 10, size: 19, border: "border" },
-  { name: "facebook", left: 0.41, iconLeft: 6.59, iconTop: 7, size: 25, border: "border" },
-  { name: "instagram", left: -0.39, iconLeft: 8.89, iconTop: 8.5, size: 21, border: "border-[1.5px]" },
 ];
 
 /** `active` highlights the current page's link; `hrefs` overrides link targets (sub-pages). */
@@ -56,26 +50,6 @@ export default function Navbar({
           </Link>
         ))}
       </nav>
-
-      {/* Socials */}
-      <div className="absolute left-[1393px] top-[1px] h-[40px] w-[139px]">
-        {socials.map((s, i) => (
-          <a
-            key={s.name}
-            href="#"
-            aria-label={s.name}
-            style={{ left: i * 49.5 + s.left }}
-            className={`social-btn absolute top-0 size-[40px] rounded-full ${s.border} border-solid border-cream`}
-          >
-            <span
-              className="absolute block"
-              style={{ left: s.iconLeft, top: s.iconTop, width: s.size, height: s.size }}
-            >
-              <Image src={`/icons/${s.name}.svg`} alt="" fill unoptimized />
-            </span>
-          </a>
-        ))}
-      </div>
     </header>
   );
 }

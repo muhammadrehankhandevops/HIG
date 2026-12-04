@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const quickLinks = [
   { label: "Home", href: "#", top: 56 },
-  { label: "Books", href: "#books", top: 108 },
+  { label: "Books", href: "/books", top: 108 },
   { label: "About", href: "/about", top: 160 },
   { label: "Contact", href: "/contact", top: 211 },
 ];

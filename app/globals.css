@@ -193,17 +193,6 @@ html.anim-ready [data-reveal="zoom"].is-visible { animation-name: reveal-zoom; a
 .nav-link:hover::after,
 .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 
-.social-btn {
-  transition: transform 0.35s var(--ease-out), border-color 0.3s ease, background-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-.social-btn:hover {
-  transform: translateY(-3px);
-  border-color: #edb66b;
-  background-color: rgba(237, 182, 107, 0.14);
-  box-shadow: 0 8px 18px -6px rgba(237, 182, 107, 0.55);
-}
-
 .logo-link { transition: transform 0.4s var(--ease-out), filter 0.4s ease; }
 .logo-link:hover { transform: scale(1.04); filter: drop-shadow(0 0 14px rgba(237, 182, 107, 0.35)); }
 

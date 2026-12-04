@@ -7,7 +7,7 @@ export default function AboutStory() {
       {/* image 25 */}
       <div className="absolute left-0 top-0 h-[1043px] w-[1920px] overflow-hidden">
         <div className="absolute left-0 top-[1.81%] h-[98.21%] w-full">
-          <Image src="/images/section-bg.png" alt="" fill sizes="1920px" className="object-cover" />
+          <Image src="/images/section-bg-clean.png" alt="" fill sizes="1920px" className="object-cover" />
         </div>
       </div>
 
