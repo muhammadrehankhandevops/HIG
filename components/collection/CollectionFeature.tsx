@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Feature } from "@/lib/collection";
 import GoldButton from "../GoldButton";
 
-/* Figma "02-04 / <book>" (940px tall): artwork on one side, eyebrow, title,
+/* Figma "02-05 / <book>" (940px tall): artwork on one side, eyebrow, title,
    blurb, pull quote, chapter line and an "Explore book" button on the other. */
 export default function CollectionFeature({ f }: { f: Feature }) {
   const imageLeft = f.imageSide === "left" ? 194 : 1120;
@@ -16,13 +16,16 @@ export default function CollectionFeature({ f }: { f: Feature }) {
       <div className="absolute left-0 top-0 h-[114px] w-[1920px] bg-gradient-to-b from-[#00111b] to-[rgba(0,17,27,0)]" />
       <div className="absolute left-0 top-[818px] h-[122px] w-[1920px] bg-gradient-to-b from-[rgba(0,17,27,0)] to-[#00111b]" />
 
-      <div
+      <a
+        href={f.href}
+        tabIndex={-1}
+        aria-hidden
         data-reveal={f.imageSide === "left" ? "left" : "right"}
         style={{ left: imageLeft, top: 111 }}
-        className="photo-zoom absolute h-[718px] w-[600px] overflow-hidden rounded-[30px] border border-solid border-heading"
+        className="photo-zoom absolute block h-[718px] w-[600px] overflow-hidden rounded-[30px] border border-solid border-heading"
       >
         <Image src={f.image} alt={f.imageAlt} fill sizes="600px" draggable={false} className="object-cover" />
-      </div>
+      </a>
 
       <p
         data-reveal="up"
@@ -34,7 +37,7 @@ export default function CollectionFeature({ f }: { f: Feature }) {
       <h2
         data-reveal="up"
         data-delay="1"
-        style={{ left: f.textLeft - 3, top: t.title }}
+        style={{ left: f.textLeft - 3, top: t.title, fontSize: f.titleSize }}
         className="absolute font-playfair text-[78px] font-medium leading-[105px] text-cream whitespace-nowrap"
       >
         {f.titleLead}
@@ -44,8 +47,8 @@ export default function CollectionFeature({ f }: { f: Feature }) {
         <p
           data-reveal="up"
           data-delay="2"
-          style={{ left: f.textLeft, top: t.subtitle }}
-          className="absolute font-playfair text-[29px] font-medium leading-[45px] text-heading whitespace-nowrap"
+          style={{ left: f.textLeft, top: t.subtitle, lineHeight: `${f.subtitleLine ?? 45}px` }}
+          className="absolute font-playfair text-[29px] font-medium text-heading whitespace-pre"
         >
           {f.subtitle}
         </p>
@@ -53,16 +56,22 @@ export default function CollectionFeature({ f }: { f: Feature }) {
       <p
         data-reveal="up"
         data-delay="2"
-        style={{ left: f.textLeft, top: t.para }}
-        className="absolute w-[755px] font-montserrat text-[22px] font-medium leading-[39px] text-body"
+        style={{ left: f.textLeft, top: t.para, width: f.paraWidth ?? 755 }}
+        className="absolute font-montserrat text-[22px] font-medium leading-[39px] text-body"
       >
         {f.para}
       </p>
       <p
         data-reveal="up"
         data-delay="3"
-        style={{ left: f.textLeft, top: t.quote }}
-        className="absolute w-[755px] font-playfair text-[32px] font-normal italic leading-[47px] text-cream"
+        style={{
+          left: f.textLeft,
+          top: t.quote,
+          width: f.quoteWidth ?? 755,
+          fontSize: f.quoteSize,
+          lineHeight: f.quoteLine ? `${f.quoteLine}px` : undefined,
+        }}
+        className="absolute font-playfair text-[32px] font-normal italic leading-[47px] text-cream"
       >
         {f.quote}
       </p>

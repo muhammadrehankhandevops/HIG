@@ -54,7 +54,9 @@ export default function BookExcerpt({ book }: { book: BookData }) {
         data-reveal="up"
         data-delay="4"
         style={{ left: e.sourceLeft }}
-        className="absolute top-[590px] font-montserrat text-[25px] font-medium capitalize leading-[37px] text-heading whitespace-pre"
+        className={`absolute top-[590px] font-montserrat text-[25px] font-medium leading-[37px] text-heading whitespace-pre ${
+          e.sourcePlain ? "" : "capitalize"
+        }`}
       >
         {e.source}
       </p>

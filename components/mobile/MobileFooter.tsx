@@ -12,6 +12,7 @@ const bookLinks = [
   { label: "Beyond the Visible", href: "/beyond-the-visible" },
   { label: "No True Secrets", href: "/no-true-secrets" },
   { label: "The Little Tornado", href: "/the-little-tornado" },
+  { label: "Beyond the Boundaries", href: "/beyond-the-boundaries" },
 ];
 
 const linkCls = "font-montserrat text-[16px] font-medium capitalize leading-[1.4] text-body transition-colors hover:text-heading";
@@ -67,7 +68,7 @@ export default function MobileFooter() {
           <div data-reveal="up" data-delay="3" className="md:col-span-2 lg:col-span-1">
             <h4 className={headCls}>About the Books</h4>
             <p className="font-montserrat text-[16px] font-medium capitalize leading-[1.7] text-body">
-              Three books exploring the deeper connections between life, nature, and science.
+              Four books exploring the deeper connections between life, nature, and science.
             </p>
           </div>
         </div>

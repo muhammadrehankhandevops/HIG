@@ -1,9 +1,10 @@
-/* Content + per-book layout values for the three book pages, copied from the
+/* Content + per-book layout values for the four book pages, copied from the
    Figma frames "No True Secrets / Book detail" (109:38), "Beyond the Visible /
-   Book detail" (113:2) and "The Little Tornado / Book detail" (113:257). All
-   three share one template; only the values below differ. */
+   Book detail" (113:2), "The Little Tornado / Book detail" (113:257) and
+   "Beyond the Boundaries / Book detail" (298:42). All four share one template;
+   only the values below differ. */
 
-export type BookSlug = "no-true-secrets" | "beyond-the-visible" | "the-little-tornado";
+export type BookSlug = "no-true-secrets" | "beyond-the-visible" | "the-little-tornado" | "beyond-the-boundaries";
 
 export type TocRow = { label: string; title: string; page?: string };
 
@@ -13,28 +14,44 @@ export type BookData = {
   name: string;
   /** Short line under the title in the "Collection" captions. */
   tagline: string;
+  /** Exact title / subtitle of the "Details" captions under the collection art. */
+  caption: { title: string; sub: string };
   metaDescription: string;
 
   hero: {
     image: string;
     alt: string;
+    /** "mock": `image` is only the stone ledge and the book is drawn by <BookMock>. */
+    art?: "image" | "mock";
+    eyebrow?: string;
+    eyebrowSize?: number;
     eyebrowTop: number;
     titleTop: number;
     titleSize: number;
     titleLead: string;
     titleEm: string;
+    /** Break the title after the lead (two lines) and the line height to use. */
+    titleBreak?: boolean;
+    titleLine?: number;
     subtitleTop: number;
     subtitleSize: number;
+    subtitleLine?: number;
     subtitleCapitalize: boolean;
     subtitle: [string, string?];
     subtitleEm?: boolean; // 2nd line italic gold (No True Secrets only)
     paraTop: number;
     paraWidth: number;
+    /** The blurb is capitalised on the first three pages only. */
+    paraPlain?: boolean;
     para: string;
     buttonsTop: number;
+    primary?: { label: string; href: string };
+    secondary?: { label: string; href: string };
   };
 
   about: {
+    /** No text-transform on the copy (Beyond the Boundaries). */
+    plain?: boolean;
     image: string;
     alt: string;
     kicker: string;
@@ -76,6 +93,7 @@ export type BookData = {
     body: string;
     sourceLeft: number;
     source: string;
+    sourcePlain?: boolean;
   };
 };
 
@@ -88,6 +106,7 @@ export const books: Record<BookSlug, BookData> = {
     href: "/no-true-secrets",
     name: "No True Secrets",
     tagline: "By Hig",
+    caption: { title: "No True Secrets", sub: "By Hig" },
     metaDescription:
       "In No True Secrets, Hig follows the fading of a sound, the curve of a sphere and the turn of a wheel to explore where we draw the boundaries between things.",
     hero: {
@@ -167,6 +186,7 @@ export const books: Record<BookSlug, BookData> = {
     href: "/beyond-the-visible",
     name: "Beyond The Visible",
     tagline: "The Color Of The One",
+    caption: { title: "Beyond the Visible", sub: "The Color of the One" },
     metaDescription:
       "A whirlpool holds its shape while the water keeps moving. In these essays, Hig asks what that small stretch of river can teach us about change, memory and belonging.",
     hero: {
@@ -256,6 +276,7 @@ export const books: Record<BookSlug, BookData> = {
     href: "/the-little-tornado",
     name: "The Little Tornado",
     tagline: "Notes On Scale, Friction, And The Undivided Flow",
+    caption: { title: "The Little Tornado", sub: "Notes on Scale, Friction, and the Undivided Flow" },
     metaDescription:
       "At his workbench, Hig notices how a stubborn task can suddenly feel effortless. He follows that change from the tools in his hands to the oak outside his garage.",
     hero: {
@@ -328,7 +349,103 @@ export const books: Record<BookSlug, BookData> = {
       source: "Hig   ·   The Little Tornado",
     },
   },
+
+  "beyond-the-boundaries": {
+    slug: "beyond-the-boundaries",
+    href: "/beyond-the-boundaries",
+    name: "Beyond the Boundaries",
+    tagline: "Reflections on Human Experience, Perception, and the Infinite",
+    caption: {
+      title: "Beyond the Boundaries",
+      sub: "Reflections on Human Experience, Perception, and the Infinite",
+    },
+    metaDescription:
+      "Hig follows light across space, considers how we feel time passing, and asks where language reaches the limits of what we can describe.",
+    hero: {
+      image: "/images/books/boundaries-hero-env.webp",
+      alt: "The book Beyond the Boundaries standing on a stone ledge under a night sky",
+      art: "mock",
+      eyebrow: "ESSAYS BY HIG  ·  COMPLETE COLLECTION  ·  VOLUME II",
+      eyebrowSize: 20,
+      eyebrowTop: 212,
+      titleTop: 267,
+      titleSize: 102,
+      titleLead: "Beyond the",
+      titleEm: "Boundaries",
+      titleBreak: true,
+      titleLine: 112,
+      subtitleTop: 527,
+      subtitleSize: 40,
+      subtitleLine: 54,
+      subtitleCapitalize: false,
+      subtitle: ["Reflections on Human Experience,", "Perception, and the Infinite"],
+      paraTop: 673,
+      paraWidth: 675,
+      paraPlain: true,
+      para: "Hig follows light across space, considers how we feel time passing, and asks where language reaches the limits of what we can describe.",
+      buttonsTop: 835,
+      primary: { label: "ABOUT THE BOOK", href: "#about" },
+      secondary: { label: "Explore themes", href: "#chapters" },
+    },
+    about: {
+      plain: true,
+      image: "/images/books/boundaries-about.webp",
+      alt: "Reflected light on still water",
+      kicker: "Perception and the Infinite",
+      bigSize: 49,
+      bigLead:
+        "We can measure the time it takes light to cross a room. The feeling of a minute passing is harder to describe. ",
+      bigEm: "Where does measurement end and experience begin?",
+      insideText: "Hig considers light, language, and the way we experience time.",
+      insideWidth: 410,
+      coreText: "How much of what we perceive can we put into words?",
+      coreWidth: 390,
+    },
+    toc: {
+      image: "/images/books/boundaries-toc.webp",
+      alt: "A glass cylinder holding a snowy fir above a still lake at sunset",
+      eyebrowTop: 177,
+      titleTop: 220,
+      title: "Explore the Chapters",
+      variant: "chapters",
+      rowTitleSize: 29,
+      rows: chapterRows(
+        [
+          { label: "Chapter 01", title: "The Texture of the One" },
+          { label: "Chapter 02", title: "The Rainbow of Reflection" },
+          { label: "Chapter 03", title: "The Living Shoreline" },
+          { label: "Chapter 04", title: "The Mirror Across Scales" },
+          { label: "Epilogue", title: "The Unfolded Chord" },
+        ],
+        362,
+        100,
+      ),
+    },
+    excerpt: {
+      eyebrow: "FROM THE BACK COVER",
+      eyebrowLeft: 801.5,
+      title: "Beyond the Boundaries",
+      titleLeft: 592.5,
+      quoteTop: 256,
+      quoteSize: 47,
+      quoteLine: 66,
+      quoteWidth: 1280,
+      quote:
+        "“In this effort, Hig looks at light’s passage across ‘space’, where language reaches its limits and how humans stay reserved in their thoughts.”",
+      bodyTop: 480,
+      bodyWidth: 1040,
+      body: "The collection also considers Markov blankets in cells, the experience of time passing, and David Bohm’s ideas about perception.",
+      sourceLeft: 638.5,
+      source: "Essays by Hig   ·   Complete Collection   ·   Volume II",
+      sourcePlain: true,
+    },
+  },
 };
 
 /** Order of the books in the Collection block, left to right. */
-export const collectionOrder: BookSlug[] = ["the-little-tornado", "no-true-secrets", "beyond-the-visible"];
+export const collectionOrder: BookSlug[] = [
+  "the-little-tornado",
+  "no-true-secrets",
+  "beyond-the-visible",
+  "beyond-the-boundaries",
+];

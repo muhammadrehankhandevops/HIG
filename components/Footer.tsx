@@ -12,6 +12,7 @@ const bookLinks = [
   { label: "Beyond the Visible", href: "/beyond-the-visible", top: 56 },
   { label: "No True Secrets", href: "/no-true-secrets", top: 108 },
   { label: "The Little Tornado", href: "/the-little-tornado", top: 160 },
+  { label: "Beyond the Boundaries", href: "/beyond-the-boundaries", top: 212 },
 ];
 
 /* Figma y 6218 → 6718. */
@@ -70,7 +71,7 @@ export default function Footer({
       </div>
 
       {/* Book links */}
-      <div data-reveal="up" data-delay="3" className="absolute left-[1006px] top-[88px] h-[239px] w-[223px]">
+      <div data-reveal="up" data-delay="3" className="absolute left-[1006px] top-[88px] h-[255px] w-[290px]">
         <h4 className="absolute left-0 top-0 font-playfair text-[30px] font-bold leading-[30.039px] tracking-[1.0013px] text-heading whitespace-nowrap">
           The Books
         </h4>
@@ -84,7 +85,7 @@ export default function Footer({
             {l.label}
           </Link>
         ))}
-        <div className="twinkle absolute inset-[-3.77%_-24.66%_90.38%_109.42%] overflow-hidden">
+        <div className="twinkle absolute left-[244px] top-[8px] h-[34.14px] w-[44.2px] overflow-hidden">
           <div className="absolute left-[2.74%] top-[0.7%] h-[96.93%] w-[94.61%]">
             <Image src="/images/object-1.png" alt="" fill sizes="34px" />
           </div>
@@ -97,7 +98,7 @@ export default function Footer({
           About the Books
         </h4>
         <p className="absolute left-0 top-[56px] w-[362px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
-          Three books exploring the deeper connections between life, nature, and science.
+          Four books exploring the deeper connections between life, nature, and science.
         </p>
       </div>
 

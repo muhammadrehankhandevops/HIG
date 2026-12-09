@@ -1,13 +1,5 @@
 import Image from "next/image";
-import GoldButton from "./GoldButton";
-
-const books = [
-  // Order follows the artwork (collection-bg.png): Tornado left, No True Secrets centre, Beyond right.
-  // All three share the same title top and button top so the captions line up.
-  { title: "The Little Tornado", subtitle: "Notes on Scale, Friction,\nundivided flow", left: 429, top: 0, h: 196, btnTop: 142, href: "/the-little-tornado" },
-  { title: "No True Secrets", subtitle: "By Hig", left: 807, top: 0, h: 196, btnTop: 142, href: "/no-true-secrets" },
-  { title: "Beyond the Visible", subtitle: "The Color of the One", left: 1185, top: 0, h: 196, btnTop: 142, href: "/beyond-the-visible" },
-];
+import CollectionCaptions from "./CollectionCaptions";
 
 /* Figma y 3061 → 4411. Local y = page y − 3061. */
 export default function Author() {
@@ -118,33 +110,8 @@ export default function Author() {
       {/* Rectangle 19 — darken behind book captions */}
       <div className="absolute left-[334px] top-[58px] h-[156px] w-[965px] bg-[#01131c] blur-[75px]" />
 
-      {/* Book captions (Frames 5, 6, 7) */}
-      {books.map((b, i) => (
-        <div
-          key={b.title}
-          data-reveal="up"
-          data-delay={i + 1}
-          style={{ left: b.left, top: b.top, height: b.h }}
-          className="absolute w-[390px]"
-        >
-          <h3 className="absolute left-0 top-0 font-playfair text-[35px] font-medium capitalize leading-[90px] text-heading whitespace-nowrap">
-            {b.title}
-          </h3>
-          <p className="absolute left-0 top-[73px] font-montserrat text-[19px] font-medium capitalize leading-[30px] text-body whitespace-pre">
-
-            {b.subtitle}
-          </p>
-          <GoldButton
-            label={"EXPLORE  BOOK"}
-            width={198}
-            size="sm"
-            icon="arrow-sm"
-            href={b.href}
-            className="left-0"
-            style={{ top: b.btnTop }}
-          />
-        </div>
-      ))}
+      {/* Book captions (Details / <book>, page y 3038) */}
+      <CollectionCaptions top={-23} />
     </section>
   );
 }

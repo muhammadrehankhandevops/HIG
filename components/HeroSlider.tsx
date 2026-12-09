@@ -11,40 +11,44 @@ export type HeroSlideItem = {
 const INTERVAL_MS = 2000;
 const DURATION_MS = 800;
 
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+
 /**
  * Regular horizontal slider: whole slides move left/right, auto-plays,
  * loops forever, can be driven from the dots below and by swiping.
  *
- * Each slide sits at an offset of -1 / 0 / +1 from the current one. A slide
- * that wraps around (offset jumps by 2) is moved without a transition while
- * it is off-screen, so the loop never "rewinds" across the screen.
+ * The slider keeps an ever-growing `step` counter and renders three panels
+ * (step-1, step, step+1) whose slide is `slides[panel mod n]`. Every move is
+ * therefore one panel to the left or right — this also works with only two
+ * slides, where the outgoing slide leaves to the left and the same slide
+ * re-enters from the right on the next move, so the loop never "rewinds".
  */
 export default function HeroSlider({ slides }: { slides: HeroSlideItem[] }) {
   const n = slides.length;
-  const [pos, setPos] = useState({ index: 0, prev: 0 });
+  const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
   const dragStartX = useRef<number | null>(null);
+  const current = mod(step, n);
 
   const go = useCallback(
     (i: number) => {
-      const next = ((i % n) + n) % n;
-      setPos((p) => (p.index === next ? p : { index: next, prev: p.index }));
+      setStep((s) => {
+        let d = mod(i - s, n);
+        if (d > n / 2) d -= n;
+        return s + d;
+      });
     },
     [n],
   );
 
-  // Auto-advance. Re-armed on every index change so a manual click restarts the timer.
+  // Auto-advance. Re-armed on every step so a manual click restarts the timer.
   useEffect(() => {
     if (paused || n < 2) return;
-    const t = setTimeout(() => go(pos.index + 1), INTERVAL_MS);
+    const t = setTimeout(() => setStep((s) => s + 1), INTERVAL_MS);
     return () => clearTimeout(t);
-  }, [paused, pos.index, n, go]);
+  }, [paused, step, n]);
 
-  const offsetOf = (i: number, idx: number) => {
-    let d = (((i - idx) % n) + n) % n;
-    if (d > n / 2) d -= n;
-    return d;
-  };
+  const panels = n > 1 ? [step - 1, step, step + 1] : [step];
 
   return (
     <div
@@ -65,18 +69,19 @@ export default function HeroSlider({ slides }: { slides: HeroSlideItem[] }) {
         if (dragStartX.current === null) return;
         const dx = e.clientX - dragStartX.current;
         dragStartX.current = null;
-        if (Math.abs(dx) > 60) go(pos.index + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 60) setStep((s) => s + (dx < 0 ? 1 : -1));
       }}
       onPointerCancel={() => {
         dragStartX.current = null;
       }}
     >
-      {slides.map((s, i) => {
-        const off = offsetOf(i, pos.index);
-        const animate = Math.abs(off - offsetOf(i, pos.prev)) <= 1;
+      {panels.map((j) => {
+        const i = mod(j, n);
+        const s = slides[i];
+        const off = j - step;
         return (
           <div
-            key={s.key}
+            key={j}
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${n}: ${s.label}`}
@@ -84,9 +89,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlideItem[] }) {
             className="absolute inset-0"
             style={{
               transform: `translate3d(${off * 100}%, 0, 0)`,
-              transition: animate
-                ? `transform ${DURATION_MS}ms cubic-bezier(0.65, 0, 0.35, 1)`
-                : "none",
+              transition: `transform ${DURATION_MS}ms cubic-bezier(0.65, 0, 0.35, 1)`,
             }}
           >
             {s.content}
@@ -101,13 +104,13 @@ export default function HeroSlider({ slides }: { slides: HeroSlideItem[] }) {
             key={s.key}
             type="button"
             aria-label={`Go to slide ${i + 1}: ${s.label}`}
-            aria-current={i === pos.index}
+            aria-current={i === current}
             onClick={() => go(i)}
             className="group flex h-[28px] cursor-pointer items-center"
           >
             <span
               className={`block h-[3px] rounded-full transition-all duration-500 ${
-                i === pos.index
+                i === current
                   ? "w-[56px] gold-grad"
                   : "w-[40px] bg-cream/35 group-hover:bg-cream/65"
               }`}

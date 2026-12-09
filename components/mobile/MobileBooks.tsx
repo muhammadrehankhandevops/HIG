@@ -11,7 +11,7 @@ export type BookCard = {
   plain?: boolean;
 };
 
-/* "The collection": heading + the three books (desktop: components/Collection + captions). */
+/* "The collection": heading + the four books (desktop: components/Collection + captions). */
 export default function MobileBooks({
   id = "m-books",
   eyebrow = "THE COLLECTION",
@@ -47,7 +47,7 @@ export default function MobileBooks({
             </h2>
           </div>
           <p data-reveal="up" data-delay="2" className="whitespace-nowrap font-montserrat text-[clamp(18px,4.8vw,28px)] font-bold capitalize text-heading">
-            Three Books
+            Four Books
           </p>
         </div>
 

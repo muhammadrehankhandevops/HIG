@@ -1,15 +1,19 @@
 import Image from "next/image";
-import { heroCovers } from "@/lib/collection";
+import { books, collectionOrder } from "@/lib/books";
 import GoldButton from "../GoldButton";
 
-/* Figma "01 / Books by Hig" (page y 0 → 1230): the three books on the mossy rock,
-   heading, one-line intro, and an "Explore book" button under each cover. */
+/* Figma "01 / Books by Hig" (page y 0 → 1230): the four books on the mossy rock
+   (same art as the home page's collection), heading, one-line intro, and an
+   "Explore book" button under each cover. */
+const COVER_LEFT = [265, 635, 1005, 1375];
+const BUTTON_LEFT = [306, 676, 1046, 1416];
+
 export default function CollectionHero() {
   return (
     <section id="books" className="absolute left-0 top-0 z-[1] h-[1230px] w-[1920px] overflow-hidden bg-navy">
-      {/* image 24 */}
+      {/* Collection / Editable books on stone */}
       <div className="absolute left-0 top-[130px] h-[1081px] w-[1920px]">
-        <Image src="/images/collection-bg.png" alt="" fill priority sizes="1920px" draggable={false} className="object-cover" />
+        <Image src="/images/collection-bg.webp" alt="" fill priority sizes="1920px" draggable={false} className="object-cover" />
         <div className="absolute left-[1576px] top-[570px] h-[506px] w-[344px] overflow-hidden">
           <div className="sway absolute left-[0.13%] top-[0.19%] h-[99.69%] w-[99.87%]">
             <Image src="/images/object-leaf.png" alt="" fill sizes="344px" />
@@ -32,43 +36,33 @@ export default function CollectionHero() {
         data-delay="2"
         className="hero-in absolute left-[395px] top-[358px] w-[1130px] text-center font-montserrat text-[22px] font-medium leading-[39px] text-body"
       >
-        Three forthcoming books about the connections between nature, science and everyday life.
+        Four books about the connections between nature, science and everyday life.
       </p>
 
-      {heroCovers.map((c, i) => (
+      {/* Invisible links over the covers baked into the art */}
+      {collectionOrder.map((slug, i) => (
         <a
-          key={c.slug}
-          href={c.href}
-          aria-label={c.alt.replace(", front cover", "")}
-          data-reveal="up"
-          data-delay={i + 1}
-          style={{ left: c.left, width: c.width }}
-          className="photo-zoom absolute top-[512px] block h-[405px] overflow-hidden rounded-[5px] transition-transform duration-500 hover:-translate-y-1.5"
-        >
-          <Image
-            src={c.src}
-            alt={c.alt}
-            fill
-            sizes={`${c.width}px`}
-            draggable={false}
-            className={c.fit === "fill" ? "object-fill" : "object-cover"}
-          />
-        </a>
+          key={slug}
+          href={books[slug].href}
+          aria-label={books[slug].name}
+          style={{ left: COVER_LEFT[i], top: 530 }}
+          className="absolute z-[2] block h-[388px] w-[280px]"
+        />
       ))}
 
-      {heroCovers.map((c, i) => (
+      {collectionOrder.map((slug, i) => (
         <GoldButton
-          key={c.slug}
-          label="EXPLORE BOOK"
+          key={slug}
+          label="EXPLORE  BOOK"
           width={198}
           size="sm"
           icon="arrow-sm"
-          href={c.href}
+          href={books[slug].href}
           reveal="up"
           delay={i + 2}
           pinned={{ label: 25.5, arrow: 161.5 }}
           className="z-[2]"
-          style={{ left: c.btnLeft, top: 1000 }}
+          style={{ left: BUTTON_LEFT[i], top: 982 }}
         />
       ))}
     </section>

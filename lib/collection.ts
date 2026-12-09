@@ -1,7 +1,7 @@
 import type { BookSlug } from "./books";
 
-/* Copy and placement for the "Books / The collection" page (Figma 136:2, 1920 × 5185).
-   Sections 02-04 are 940px tall, starting at page y 1230 / 2170 / 3110.
+/* Copy and placement for the "Books / The collection" page (Figma 136:2, 1920 × 6125).
+   Sections 02-05 are 940px tall, starting at page y 1230 / 2170 / 3110 / 4050.
    All `top` values are local to the section. */
 
 export type Feature = {
@@ -11,9 +11,16 @@ export type Feature = {
   label: string;
   titleLead: string;
   titleEm: string;
+  /** Title size / quote size overrides (the Beyond the Boundaries section is set smaller). */
+  titleSize?: number;
   subtitle?: string;
+  subtitleLine?: number;
   para: string;
+  paraWidth?: number;
   quote: string;
+  quoteSize?: number;
+  quoteLine?: number;
+  quoteWidth?: number;
   chapter: string;
   image: string;
   imageAlt: string;
@@ -86,20 +93,30 @@ export const features: Feature[] = [
     tops: { eyebrow: 127, title: 179, subtitle: 290, para: 369, quote: 522, chapter: 677, button: 750 },
     top: 3110,
   },
-];
-
-export const heroCovers: {
-  slug: BookSlug;
-  href: string;
-  src: string;
-  alt: string;
-  left: number;
-  width: number;
-  btnLeft: number;
-  /** "object-fill" for the No True Secrets cover, which Figma stretches to its frame. */
-  fit: "cover" | "fill";
-}[] = [
-  { slug: "the-little-tornado", href: "/the-little-tornado", src: "/images/collection/cover-tornado.webp", alt: "The Little Tornado, front cover", left: 452, width: 278, btnLeft: 477, fit: "cover" },
-  { slug: "no-true-secrets", href: "/no-true-secrets", src: "/images/collection/cover-nts.webp", alt: "No True Secrets, front cover", left: 826, width: 281, btnLeft: 855, fit: "fill" },
-  { slug: "beyond-the-visible", href: "/beyond-the-visible", src: "/images/collection/cover-beyond.webp", alt: "Beyond the Visible, front cover", left: 1198, width: 261, btnLeft: 1220, fit: "cover" },
+  {
+    slug: "beyond-the-boundaries",
+    href: "/beyond-the-boundaries",
+    number: "04",
+    label: "ESSAYS BY HIG    ·    VOLUME II",
+    titleLead: "Beyond the ",
+    titleEm: "Boundaries",
+    titleSize: 65,
+    subtitle: "Reflections on Human Experience,\nPerception, and the Infinite",
+    subtitleLine: 40,
+    para:
+      "Hig explores the passage of light, the limits of language, and the difference between measuring time and feeling it pass.",
+    paraWidth: 751,
+    quote:
+      "“In this effort, Hig looks at light’s passage across ‘space’, where language reaches its limits and how humans stay reserved in their thoughts.”",
+    quoteSize: 28,
+    quoteLine: 39,
+    quoteWidth: 775,
+    chapter: "From the back cover",
+    image: "/images/books/boundaries-about.webp",
+    imageAlt: "Reflected light on still water",
+    imageSide: "right",
+    textLeft: 202,
+    tops: { eyebrow: 132, title: 178, subtitle: 289, para: 402, quote: 540, chapter: 680, button: 757 },
+    top: 4050,
+  },
 ];

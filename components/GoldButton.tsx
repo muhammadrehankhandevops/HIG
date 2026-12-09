@@ -17,7 +17,7 @@ type Props = {
   intro?: boolean;
   /** Pin the label and the arrow at fixed x positions (px from the button's left
       edge) instead of centring them as a group. */
-  pinned?: { label: number; arrow: number };
+  pinned?: { label?: number; /** x of the label's centre instead of its left edge */ labelCenter?: number; arrow: number };
   /** Render a form submit <button> instead of a link. */
   submit?: boolean;
 };
@@ -41,10 +41,10 @@ export default function GoldButton({
 
   const labelEl = (
     <span
-      style={pinned ? { left: pinned.label } : undefined}
+      style={pinned ? { left: pinned.labelCenter ?? pinned.label } : undefined}
       className={`font-playfair font-bold uppercase text-[#061015] whitespace-pre ${
         pinned ? "absolute top-1/2 -translate-y-1/2" : ""
-      } ${
+      } ${pinned?.labelCenter !== undefined ? "-translate-x-1/2" : ""} ${
         lg
           ? "text-[15.39px] leading-[20.521px] tracking-[1.539px]"
           : "text-[12.697px] leading-[16.929px] tracking-[1.2697px]"

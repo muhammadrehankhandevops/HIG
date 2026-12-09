@@ -30,7 +30,7 @@ export default function Collection({
         }}
         className="absolute left-0 h-[1081px] w-[1920px]"
       >
-        <Image src="/images/collection-bg.png" alt="The three books on a mossy rock" fill sizes="1920px" className="object-cover" />
+        <Image src="/images/collection-bg.webp" alt="The four books on a mossy rock" fill sizes="1920px" className="object-cover" />
         <div className="absolute left-[1576px] top-[570px] h-[506px] w-[344px] overflow-hidden">
           <div className="sway absolute left-[0.13%] top-[0.19%] h-[99.69%] w-[99.87%]">
             <Image src="/images/object-leaf.png" alt="" fill sizes="344px" />
@@ -39,15 +39,15 @@ export default function Collection({
       </div>
 
       {/* Frame 15 */}
-      <div className={`absolute left-[283px] top-[149px] h-[127px] w-[1354px] whitespace-nowrap ${title ? "" : "capitalize"}`}>
+      <div className={`absolute left-[241px] top-[149px] h-[127px] w-[1438px] whitespace-nowrap ${title ? "" : "capitalize"}`}>
         <p data-reveal="up" className="absolute left-0 top-0 font-montserrat text-[25px] font-semibold leading-[37px] gold-text">
           {eyebrow}
         </p>
         <h2 data-reveal="up" data-delay="1" className="absolute left-0 top-[37px] font-playfair text-[70px] font-medium leading-[90px] text-heading">
           {title ?? "Explore the Books"}
         </h2>
-        <p data-reveal="right" data-delay="2" className="absolute left-[1158px] top-[82px] font-montserrat text-[30px] font-bold leading-[37px] capitalize text-heading">
-          Three Books
+        <p data-reveal="right" data-delay="2" className="absolute left-[1260px] top-[82px] font-montserrat text-[30px] font-bold leading-[37px] capitalize text-heading">
+          Four Books
         </p>
       </div>
     </section>

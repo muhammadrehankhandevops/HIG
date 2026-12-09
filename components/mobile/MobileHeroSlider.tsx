@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -6,12 +6,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const INTERVAL_MS = 2000;
 
 const slides = [
-  { src: "/images/m/hero-1.webp", alt: "Beyond the Visible resting on a stack of books on a mossy rock" },
-  { src: "/images/m/hero-2.webp", alt: "No True Secrets on top of the book stack" },
-  { src: "/images/m/hero-3.webp", alt: "The Little Tornado on top of the book stack" },
+  { src: "/images/m/hero-1.webp", alt: "Beyond the Visible and Beyond the Boundaries standing on a stack of books on a mossy rock" },
+  { src: "/images/m/hero-figma2.webp", alt: "No True Secrets and The Little Tornado standing on a stack of books on a mossy rock" },
 ];
 
-/* Same three-slide, 2 s auto-playing carousel as the desktop hero (cross-fade
+/* Same two-slide, 2 s auto-playing carousel as the desktop hero (cross-fade
    instead of a slide, so the loop has no rewind). Swipe or tap the dashes. */
 export default function MobileHeroSlider() {
   const n = slides.length;
@@ -85,3 +84,4 @@ export default function MobileHeroSlider() {
     </div>
   );
 }
+

@@ -12,7 +12,11 @@ const heroArt: Record<BookSlug, string> = {
   "no-true-secrets": "/images/m/book-nts.webp",
   "beyond-the-visible": "/images/m/book-beyond.webp",
   "the-little-tornado": "/images/m/book-tornado.webp",
+  "beyond-the-boundaries": "/images/m/book-boundaries.webp",
 };
+
+/** The desktop buttons link to "#about" / "#chapters"; the mobile sections are prefixed "m-". */
+const mobileHref = (h: string) => (h.startsWith("#") ? `#m-${h.slice(1)}` : h);
 
 function Hero({ book }: { book: BookData }) {
   const h = book.hero;
@@ -28,11 +32,12 @@ function Hero({ book }: { book: BookData }) {
         </div>
 
         <div className={`relative z-[1] -mt-6 md:mt-0 ${wrap}`}>
-          <p className="hero-in whitespace-pre font-montserrat text-[clamp(15px,3.9vw,22px)] font-semibold uppercase gold-text">
-            {"Forthcoming  ·  By Hig"}
+          <p className="hero-in whitespace-pre-wrap font-montserrat text-[clamp(15px,3.9vw,22px)] font-semibold uppercase gold-text">
+            {h.eyebrow ?? "Forthcoming  ·  By Hig"}
           </p>
           <h1 data-delay="1" className="hero-in mt-3 font-playfair text-[clamp(44px,12.4vw,88px)] font-normal leading-[1.08] text-cream md:text-[clamp(38px,5.4vw,80px)]">
             {h.titleLead}
+            {h.titleBreak && <br />}
             <span className="italic text-heading">{h.titleEm}</span>
           </h1>
           <p
@@ -49,12 +54,12 @@ function Hero({ book }: { book: BookData }) {
               </>
             )}
           </p>
-          <p data-delay="3" className="hero-in mt-5 max-w-[560px] font-montserrat text-[clamp(16px,4.2vw,19px)] font-medium capitalize leading-[1.75] text-body">
+          <p data-delay="3" className={`hero-in mt-5 max-w-[560px] font-montserrat text-[clamp(16px,4.2vw,19px)] font-medium leading-[1.75] text-body ${h.paraPlain ? "" : "capitalize"}`}>
             {h.para}
           </p>
           <div data-delay="4" className="hero-in mt-8 flex flex-wrap gap-3">
-            <MButton label="Read an Excerpt" href="#m-excerpt" />
-            <MButton label="Inside the Book" href="#m-chapters" variant="outline" />
+            <MButton label={h.primary?.label ?? "Read an Excerpt"} href={h.primary ? mobileHref(h.primary.href) : "#m-excerpt"} />
+            <MButton label={h.secondary?.label ?? "Inside the Book"} href={h.secondary ? mobileHref(h.secondary.href) : "#m-chapters"} variant="outline" />
           </div>
         </div>
       </div>
@@ -95,7 +100,7 @@ function Toc({ book }: { book: BookData }) {
                   {g.heading}
                 </p>
               )}
-              {!essays && (
+              {!essays && g.rows.some((r) => r.page) && (
                 <p className="mb-1 text-right font-montserrat text-[12px] font-medium uppercase tracking-[0.1em] text-heading">Page</p>
               )}
               <ul className={essays ? "mt-2" : ""}>
@@ -155,15 +160,14 @@ function collectionItems(current: BookSlug): BookCard[] {
   return collectionOrder.map((slug) => {
     const b = books[slug];
     const isCurrent = slug === current;
-    // Figma: on the Beyond/Tornado pages the middle words stay lower-case.
-    const plain = slug === "beyond-the-visible" && current !== "no-true-secrets";
+    // Figma "Details" frames: titles and subtitles are written exactly as typed.
     return {
       slug,
-      title: plain ? "Beyond the Visible" : b.name,
-      caption: plain ? "The Color of the One" : b.tagline,
+      title: b.caption.title,
+      caption: b.caption.sub,
       href: isCurrent ? "#m-top" : b.href,
       label: isCurrent ? "Back to Top" : "Explore Book",
-      plain,
+      plain: true,
     };
   });
 }
@@ -185,6 +189,7 @@ export default function MobileBookPage({ slug }: { slug: BookSlug }) {
         photoAlt={a.alt}
         left={{ title: "Inside the Book", text: a.insideText }}
         right={{ title: "The Core Idea", text: a.coreText }}
+        plain={a.plain}
       />
       <Toc book={book} />
       <Excerpt book={book} />

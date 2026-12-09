@@ -26,7 +26,7 @@ function Hero() {
           Books <span className="italic text-heading">by Hig</span>
         </h1>
         <p data-delay="2" className="hero-in mx-auto mt-4 max-w-[640px] font-montserrat text-[clamp(16px,4.2vw,22px)] font-medium leading-[1.7] text-body">
-          Three forthcoming books about the connections between nature, science and everyday life.
+          Four books about the connections between nature, science and everyday life.
         </p>
         <div className="text-left">
           <MobileBookSlider items={covers} />

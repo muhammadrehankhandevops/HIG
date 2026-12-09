@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { books, collectionOrder } from "@/lib/books";
 import MButton from "./MButton";
 import MobileBooks, { type BookCard } from "./MobileBooks";
 import MobileConnect from "./MobileConnect";
@@ -8,11 +9,13 @@ import MobileNote from "./MobileNote";
 
 const wrap = "px-[clamp(20px,5.5vw,56px)]";
 
-const homeBooks: BookCard[] = [
-  { slug: "the-little-tornado", title: "The Little Tornado", caption: "Notes on Scale, Friction, Undivided Flow", href: "/the-little-tornado" },
-  { slug: "no-true-secrets", title: "No True Secrets", caption: "By Hig", href: "/no-true-secrets" },
-  { slug: "beyond-the-visible", title: "Beyond The Visible", caption: "The Color Of The One", href: "/beyond-the-visible" },
-];
+const homeBooks: BookCard[] = collectionOrder.map((slug) => ({
+  slug,
+  title: books[slug].caption.title,
+  caption: books[slug].caption.sub,
+  href: books[slug].href,
+  plain: true,
+}));
 
 function Hero() {
   return (
@@ -115,10 +118,10 @@ function Featured() {
           <MButton label="Explore the Books" href="#m-books" />
         </div>
 
-        <div data-reveal="zoom" className="relative mx-auto mt-10 aspect-[910/520] w-full max-w-[760px] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)]">
+        <div data-reveal="zoom" className="relative mx-auto mt-10 aspect-[910/512] w-full max-w-[760px] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)]">
           <Image
-            src="/images/m/featured-books.webp"
-            alt="No True Secrets, shown between Beyond the Visible and The Little Tornado"
+            src="/images/m/featured-single.webp"
+            alt="The book No True Secrets, lit from behind by a gold and blue swirl"
             fill
             sizes="(min-width: 768px) 760px, 100vw"
             className="object-contain"

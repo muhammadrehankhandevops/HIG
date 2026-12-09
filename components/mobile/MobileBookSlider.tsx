@@ -13,10 +13,11 @@ const covers: Record<BookSlug, { src: string; alt: string }> = {
   "the-little-tornado": { src: "/images/m/cover-tornado.webp", alt: "Cover of The Little Tornado" },
   "no-true-secrets": { src: "/images/m/cover-nts.webp", alt: "Cover of No True Secrets" },
   "beyond-the-visible": { src: "/images/m/cover-beyond.webp", alt: "Cover of Beyond the Visible" },
+  "beyond-the-boundaries": { src: "/images/m/cover-boundaries.webp", alt: "Cover of Beyond the Boundaries" },
 };
 
-/* The three book cards. Below 768px it is a swipeable carousel that advances every
-   2 s (same pace as the hero slider); from 768px up it is the plain 3-column grid. */
+/* The four book cards. Below 768px it is a swipeable carousel that advances every
+   2 s (same pace as the hero slider); from 768px up it is a plain grid (2 columns, 4 from 1024px). */
 export default function MobileBookSlider({ items }: { items: BookCard[] }) {
   const n = items.length;
   const [index, setIndex] = useState(0);
@@ -81,7 +82,7 @@ export default function MobileBookSlider({ items }: { items: BookCard[] }) {
       >
         <ul
           style={{ "--i": index, "--gap": `${GAP}px` } as React.CSSProperties}
-          className="flex gap-[var(--gap)] transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] max-md:[transform:translateX(calc(var(--i)_*_(-100%_-_var(--gap))))] md:grid md:grid-cols-3 md:gap-6"
+          className="flex gap-[var(--gap)] transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] max-md:[transform:translateX(calc(var(--i)_*_(-100%_-_var(--gap))))] md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-4"
         >
           {items.map((b) => {
             const cover = covers[b.slug];
@@ -91,7 +92,7 @@ export default function MobileBookSlider({ items }: { items: BookCard[] }) {
                 className="flex w-full min-w-0 shrink-0 flex-col gap-5 rounded-[22px] border border-solid border-heading/25 bg-[linear-gradient(160deg,rgba(10,40,54,0.7),rgba(1,19,29,0.85))] p-5 shadow-[0_24px_40px_-28px_rgba(0,0,0,0.9)]"
               >
                 <div className="photo-zoom relative mx-auto aspect-[3/4] w-[46%] max-w-[190px] shrink-0 overflow-hidden rounded-[12px] md:w-full md:max-w-none md:rounded-[14px]">
-                  <Image src={cover.src} alt={cover.alt} fill draggable={false} sizes="(min-width: 768px) 33vw, 34vw" className="object-cover" />
+                  <Image src={cover.src} alt={cover.alt} fill draggable={false} sizes="(min-width: 1024px) 24vw, (min-width: 768px) 45vw, 34vw" className="object-cover" />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center md:items-stretch md:justify-start md:text-left">
                   <h3

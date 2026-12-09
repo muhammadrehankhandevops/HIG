@@ -1,23 +1,10 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import GoldButton from "./GoldButton";
 import HeroSlider, { type HeroSlideItem } from "./HeroSlider";
 
-/* Soft bottom edge so the artwork melts into the navy page background.
-   At the top only a hairline (8px) fade: the book starts ~14px below the
-   image's top edge and must stay fully sharp. The top edge is hidden by the
-   blurred extension in ArtSlide instead. */
-const artMask =
-  "linear-gradient(to bottom, transparent 0, #000 8px, #000 calc(100% - 110px), transparent calc(100% - 42px))";
-
-/* How far the blurred extension runs underneath the artwork, so its own
-   blurred bottom edge is never visible. */
-const EXT_OVERLAP = 120;
-const slide1Mask =
-  "linear-gradient(to bottom, #000 0, #000 calc(100% - 130px), transparent calc(100% - 70px))";
-
 /**
- * The heading, paragraph and buttons. One copy per slide, identical on all
- * three, so font, size and position never differ between slides.
+ * The heading, paragraph and buttons. One copy per slide, identical on both,
+ * so font, size and position never differ between slides.
  */
 function HeroText({ asH1 = false }: { asH1?: boolean }) {
   const Heading = asH1 ? "h1" : "div";
@@ -59,115 +46,46 @@ function HeroText({ asH1 = false }: { asH1?: boolean }) {
 }
 
 /**
- * Slides 2 and 3: the artwork only (the heading / paragraph / buttons that were
- * baked into the pictures have been removed), scaled to the 1920px canvas width
- * and dropped to `top`, with the shared HeroText on top.
+ * Two slides on the same stone ledge:
+ *  1. Beyond the Visible + Beyond the Boundaries stand on top, No True Secrets
+ *     + The Little Tornado lie underneath.
+ *  2. The same stack flipped — No True Secrets + The Little Tornado stand on
+ *     top, Beyond the Visible + Beyond the Boundaries lie underneath.
  */
-function ArtSlide({
-  src,
-  alt,
-  srcW,
-  srcH,
-  top,
-}: {
-  src: string;
-  alt: string;
-  srcW: number;
-  srcH: number;
-  top: number;
-}) {
-  const h = Math.round(srcH * (1920 / srcW));
-  return (
-    <>
-      {/* Extension above the artwork: the image's top 2px rows stretched up to
-          y=0, blurred, so the top edge has no seam, then eased into navy
-          behind the navbar. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-0 top-0 w-[1920px] blur-[70px]"
-        style={{ height: top + EXT_OVERLAP }}
-      >
-        <div
-          className="absolute left-0 top-0 h-[2px] w-full origin-top overflow-hidden"
-          style={{ transform: `scaleY(${(top + EXT_OVERLAP) / 2})` }}
-        >
-          <Image
-            src={src}
-            alt=""
-            width={1920}
-            height={h}
-            sizes="1920px"
-            draggable={false}
-            className="absolute left-0 top-0 max-w-none"
-          />
-        </div>
-      </div>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-0 top-0 w-[1920px] bg-gradient-to-b from-navy via-navy/45 to-transparent"
-        style={{ height: top }}
-      />
-
-      <Image
-        src={src}
-        alt={alt}
-        width={1920}
-        height={h}
-        sizes="1920px"
-        draggable={false}
-        className="pointer-events-none absolute left-0 max-w-none"
-        style={{ top, WebkitMaskImage: artMask, maskImage: artMask }}
-      />
-
-      <HeroText />
-    </>
-  );
-}
-
 const slides: HeroSlideItem[] = [
   {
-    key: "beyond-the-visible",
-    label: "Beyond the Visible",
+    key: "visible-and-boundaries-standing",
+    label: "Beyond the Visible and Beyond the Boundaries",
     content: (
       <>
         <Image
-          src="/images/hero-bg.png"
-          alt=""
+          src="/images/hero-bg.webp"
+          alt="Beyond the Visible and Beyond the Boundaries standing on No True Secrets and The Little Tornado"
           fill
           priority
           sizes="1920px"
           draggable={false}
           className="pointer-events-none object-cover"
-          style={{ WebkitMaskImage: slide1Mask, maskImage: slide1Mask }}
         />
         <HeroText asH1 />
       </>
     ),
   },
   {
-    key: "no-true-secrets",
-    label: "No True Secrets",
+    key: "secrets-and-tornado-standing",
+    label: "No True Secrets and The Little Tornado",
     content: (
-      <ArtSlide
-        src="/images/hero-no-true-secrets.png"
-        alt="No True Secrets on top of the book stack"
-        srcW={1815}
-        srcH={866}
-        top={207}
-      />
-    ),
-  },
-  {
-    key: "the-little-tornado",
-    label: "The Little Tornado",
-    content: (
-      <ArtSlide
-        src="/images/hero-little-tornado.png"
-        alt="The Little Tornado on top of the book stack"
-        srcW={1877}
-        srcH={838}
-        top={221}
-      />
+      <>
+        <Image
+          src="/images/hero-bg-3.webp"
+          alt="No True Secrets and The Little Tornado standing on Beyond the Visible and Beyond the Boundaries"
+          fill
+          sizes="1920px"
+          draggable={false}
+          className="pointer-events-none object-cover"
+        />
+        <HeroText />
+      </>
     ),
   },
 ];
@@ -179,3 +97,4 @@ export default function Hero() {
     </section>
   );
 }
+

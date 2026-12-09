@@ -5,6 +5,7 @@ import type { BookData } from "@/lib/books";
    "A Note Before the Books": copy column at x 830, photo at x 185. */
 export default function BookAbout({ book }: { book: BookData }) {
   const a = book.about;
+  const tx = a.plain ? "" : "capitalize";
 
   return (
     <section id="about" className="absolute left-0 top-[1155px] z-[2] h-[1043px] w-[1920px] overflow-hidden bg-navy">
@@ -23,14 +24,14 @@ export default function BookAbout({ book }: { book: BookData }) {
         <p data-reveal="left" className="absolute left-[6px] top-0 font-montserrat text-[30px] font-bold capitalize leading-[37px] whitespace-nowrap gold-text">
           About the Book
         </p>
-        <p data-reveal="up" data-delay="1" className="absolute left-[645px] top-0 font-montserrat text-[25px] font-medium capitalize leading-[37px] text-heading whitespace-nowrap">
+        <p data-reveal="up" data-delay="1" className={`absolute left-[645px] top-0 font-montserrat text-[25px] font-medium leading-[37px] text-heading whitespace-nowrap ${tx}`}>
           {a.kicker}
         </p>
         <p
           data-reveal="up"
           data-delay="2"
           style={{ fontSize: a.bigSize }}
-          className="absolute left-[645px] top-[37px] w-[915px] font-playfair font-normal capitalize leading-[78px] text-cream"
+          className={`absolute left-[645px] top-[37px] font-playfair font-normal leading-[78px] text-cream ${tx} ${a.plain ? "w-[910px]" : "w-[915px]"}`}
         >
           {a.bigLead}
           <span className="font-semibold italic text-heading">{a.bigEm}</span>
@@ -79,7 +80,7 @@ export default function BookAbout({ book }: { book: BookData }) {
           data-reveal="up"
           data-delay="4"
           style={{ width: a.insideWidth }}
-          className="absolute left-[647px] top-[710px] font-montserrat text-[19px] font-medium capitalize leading-[30px] text-body"
+          className={`absolute left-[647px] top-[710px] font-montserrat text-[19px] font-medium leading-[30px] text-body ${tx}`}
         >
           {a.insideText}
         </p>
@@ -87,7 +88,7 @@ export default function BookAbout({ book }: { book: BookData }) {
           data-reveal="up"
           data-delay="5"
           style={{ width: a.coreWidth }}
-          className="absolute left-[1146px] top-[710px] font-montserrat text-[19px] font-medium capitalize leading-[30px] text-body"
+          className={`absolute left-[1146px] top-[710px] font-montserrat text-[19px] font-medium leading-[30px] text-body ${tx}`}
         >
           {a.coreText}
         </p>
