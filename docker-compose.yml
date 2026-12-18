@@ -13,6 +13,14 @@ services:
     environment:
       NODE_ENV: production
       NEXT_TELEMETRY_DISABLED: "1"
+      # Contact form mail (SMTP2GO). Values come from the server-side .env next to this
+      # file (git-ignored, see .env.example); empty when it is missing.
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-2525}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      CONTACT_TO: ${CONTACT_TO:-}
 
     restart: unless-stopped
 

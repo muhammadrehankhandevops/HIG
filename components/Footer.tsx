@@ -121,11 +121,29 @@ export default function Footer({
       </div>
 
       {/* Vector 4 */}
-      <div className="absolute left-[689.14px] top-[336px] h-[144.65px] w-[501.86px]">
+      <div className="pointer-events-none absolute left-[689.14px] top-[336px] h-[144.65px] w-[501.86px]">
         <div className="absolute inset-[-21.85%_-6.3%]">
           <Image src="/icons/vector-4.svg" alt="" fill unoptimized />
         </div>
       </div>
+
+      {/* Legal links, either side of the copyright line */}
+      <Link
+        href="/privacy-policy"
+        data-reveal="up"
+        data-delay="5"
+        className="foot-link absolute left-[120px] top-[432px] font-montserrat text-[19px] font-medium leading-[37px] text-body whitespace-nowrap"
+      >
+        Privacy Policy
+      </Link>
+      <Link
+        href="/terms-and-conditions"
+        data-reveal="up"
+        data-delay="5"
+        className="foot-link absolute right-[120px] top-[432px] font-montserrat text-[19px] font-medium leading-[37px] text-body whitespace-nowrap"
+      >
+        Terms &amp; Conditions
+      </Link>
 
       <p data-reveal="up" data-delay="5" className="absolute left-[calc(50%-155.5px)] top-[432px] font-montserrat text-[19px] font-medium capitalize leading-[37px] whitespace-nowrap gold-text">
         © 2026 HIG | All Rights Reserved

@@ -74,6 +74,14 @@ export default function MobileFooter() {
         </div>
 
         <div className="my-8 h-px w-full bg-gradient-to-r from-transparent via-[rgba(219,170,95,0.5)] to-transparent" />
+        <nav aria-label="Legal" className="mb-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <Link href="/privacy-policy" className={linkCls}>
+            Privacy Policy
+          </Link>
+          <Link href="/terms-and-conditions" className={linkCls}>
+            Terms &amp; Conditions
+          </Link>
+        </nav>
         <p className="text-center font-montserrat text-[14px] font-medium leading-6 gold-text">
           © 2026 HIG | All Rights Reserved
         </p>

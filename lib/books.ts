@@ -45,8 +45,6 @@ export type BookData = {
     paraPlain?: boolean;
     para: string;
     buttonsTop: number;
-    primary?: { label: string; href: string };
-    secondary?: { label: string; href: string };
   };
 
   about: {
@@ -384,8 +382,6 @@ export const books: Record<BookSlug, BookData> = {
       paraPlain: true,
       para: "Hig follows light across space, considers how we feel time passing, and asks where language reaches the limits of what we can describe.",
       buttonsTop: 835,
-      primary: { label: "ABOUT THE BOOK", href: "#about" },
-      secondary: { label: "Explore themes", href: "#chapters" },
     },
     about: {
       plain: true,
@@ -440,6 +436,14 @@ export const books: Record<BookSlug, BookData> = {
       sourcePlain: true,
     },
   },
+};
+
+/** Amazon product pages used by the "Buy" buttons of the collection. */
+export const amazonLinks: Record<BookSlug, string> = {
+  "the-little-tornado": "https://www.amazon.com/dp/B0HTK7TS2Z",
+  "no-true-secrets": "https://www.amazon.com/dp/B0HV2YKKLS",
+  "beyond-the-visible": "https://www.amazon.com/dp/B0HWGN1C5F",
+  "beyond-the-boundaries": "https://www.amazon.com/dp/B0HWJH2Q7V",
 };
 
 /** Order of the books in the Collection block, left to right. */

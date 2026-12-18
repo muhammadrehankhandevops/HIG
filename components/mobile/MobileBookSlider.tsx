@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { BookSlug } from "@/lib/books";
-import MButton from "./MButton";
+import BookActions from "../BookActions";
 import type { BookCard } from "./MobileBooks";
 
 const INTERVAL_MS = 2000;
@@ -109,9 +109,7 @@ export default function MobileBookSlider({ items }: { items: BookCard[] }) {
                   >
                     {b.caption}
                   </p>
-                  <div className="mt-2">
-                    <MButton label={b.label ?? "Explore Book"} href={b.href} size="sm" className="!px-5" />
-                  </div>
+                  <BookActions slug={b.slug} title={b.title} href={b.href} top={b.href.startsWith("#")} className="mt-2" />
                 </div>
               </li>
             );

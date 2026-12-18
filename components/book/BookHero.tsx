@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { BookData } from "@/lib/books";
-import GoldButton from "../GoldButton";
+import AmazonButton from "../AmazonButton";
 import BookMock from "./BookMock";
 
 /* Figma "01 / <book>" (page y 0 → 1155): artwork, navy blend, eyebrow, title,
@@ -8,8 +8,6 @@ import BookMock from "./BookMock";
 export default function BookHero({ book }: { book: BookData }) {
   const h = book.hero;
   const [line1, line2] = h.subtitle;
-  const primary = h.primary ?? { label: "READ AN EXCERPT", href: "#excerpt" };
-  const secondary = h.secondary ?? { label: "Inside the Book", href: "#chapters" };
 
   return (
     <section id="top" className="absolute left-0 top-0 z-[1] h-[1155px] w-[1920px] overflow-hidden bg-navy">
@@ -74,24 +72,14 @@ export default function BookHero({ book }: { book: BookData }) {
         {h.para}
       </p>
 
-      <GoldButton
-        label={primary.label}
-        width={284}
-        icon="arrow"
-        href={primary.href}
+      <AmazonButton
+        slug={book.slug}
+        title={book.name}
         intro
         delay={4}
-        className="left-[202px]"
+        className="absolute left-[202px]"
         style={{ top: h.buttonsTop }}
       />
-      <a
-        href={secondary.href}
-        data-delay="5"
-        style={{ top: h.buttonsTop }}
-        className="hero-in btn-outline absolute left-[515px] flex h-[64px] w-[248px] items-center justify-center rounded-full border-[1.283px] border-solid border-gold font-inter text-[15.39px] font-bold uppercase leading-[20.521px] tracking-[1.539px] text-gold whitespace-nowrap"
-      >
-        {secondary.label}
-      </a>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { books, collectionOrder, type BookData, type BookSlug } from "@/lib/books";
-import MButton from "./MButton";
+import AmazonButton from "../AmazonButton";
 import MobileBooks, { type BookCard } from "./MobileBooks";
 import MobileConnect from "./MobileConnect";
 import MobileLayout from "./MobileLayout";
@@ -14,9 +14,6 @@ const heroArt: Record<BookSlug, string> = {
   "the-little-tornado": "/images/m/book-tornado.webp",
   "beyond-the-boundaries": "/images/m/book-boundaries.webp",
 };
-
-/** The desktop buttons link to "#about" / "#chapters"; the mobile sections are prefixed "m-". */
-const mobileHref = (h: string) => (h.startsWith("#") ? `#m-${h.slice(1)}` : h);
 
 function Hero({ book }: { book: BookData }) {
   const h = book.hero;
@@ -58,8 +55,7 @@ function Hero({ book }: { book: BookData }) {
             {h.para}
           </p>
           <div data-delay="4" className="hero-in mt-8 flex flex-wrap gap-3">
-            <MButton label={h.primary?.label ?? "Read an Excerpt"} href={h.primary ? mobileHref(h.primary.href) : "#m-excerpt"} />
-            <MButton label={h.secondary?.label ?? "Inside the Book"} href={h.secondary ? mobileHref(h.secondary.href) : "#m-chapters"} variant="outline" />
+            <AmazonButton slug={book.slug} title={book.name} size="md" className="relative max-w-full" />
           </div>
         </div>
       </div>

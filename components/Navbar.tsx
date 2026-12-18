@@ -10,12 +10,12 @@ const links: { label: LinkLabel; href: string; left: number }[] = [
   { label: "Contact", href: "/contact", left: 466.9 },
 ];
 
-/** `active` highlights the current page's link; `hrefs` overrides link targets (sub-pages). */
+/** `active` highlights the current page's link (`null` = none, e.g. legal pages); `hrefs` overrides link targets (sub-pages). */
 export default function Navbar({
   active = "Home",
   hrefs = {},
 }: {
-  active?: LinkLabel;
+  active?: LinkLabel | null;
   hrefs?: Partial<Record<LinkLabel, string>>;
 }) {
   return (
