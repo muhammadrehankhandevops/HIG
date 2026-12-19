@@ -9,10 +9,15 @@ import MobileHome from "@/components/mobile/MobileHome";
 import Navbar from "@/components/Navbar";
 import NoteSection from "@/components/NoteSection";
 import ScrollReveal from "@/components/ScrollReveal";
+import { canonicalUrl } from "@/lib/seo";
 
 export default function Home() {
   return (
     <>
+      {/* Written out by hand (React hoists it into <head>): Next's metadata API emits the root canonical
+          without its slash ("https://higwrites.com"), the spec asks for "https://higwrites.com/". Title and
+          description still come from app/layout.tsx. Every other page uses metadata.alternates. */}
+      <link rel="canonical" href={canonicalUrl("/")} />
       {/* >= 1200px: the scaled 1920px Figma canvas */}
       <main className="desktop-only">
         <DesignCanvas>
