@@ -20,7 +20,7 @@ function Para({ p }: { p: Paragraph }) {
           <Link
             key={i}
             href={s.href}
-            className="break-words text-heading underline decoration-[rgba(237,182,107,0.5)] underline-offset-4 transition-colors hover:text-cream hover:decoration-cream [overflow-wrap:anywhere]"
+            className="break-words text-heading underline decoration-[rgba(237,182,107,0.5)] underline-offset-4 transition-colors hover:text-cream hover:decoration-cream focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-heading [overflow-wrap:anywhere]"
           >
             {s.text}
           </Link>

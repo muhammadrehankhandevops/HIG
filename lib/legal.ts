@@ -55,9 +55,9 @@ export const privacyPolicy: LegalPage = {
       heading: "Privacy questions and requests",
       paragraphs: [
         [
-          "If you have a question about the information you submit or wish to make a privacy-related request, contact Hig through the form at ",
-          { href: "/contact", text: `${SITE}/contact` },
-          ".",
+          "If you have a question about the information you submit or wish to make a privacy-related request, please use our ",
+          { href: "/contact", text: "contact" },
+          " form to get in touch with Hig.",
         ],
       ],
     },
@@ -115,11 +115,11 @@ export const termsAndConditions: LegalPage = {
       heading: "Contact and privacy",
       paragraphs: [
         [
-          "Use the contact form at ",
-          { href: "/contact", text: `${SITE}/contact` },
-          " for questions about the website, books or permissions. For information about personal data, see the Privacy Policy at ",
-          { href: "/privacy-policy", text: `${SITE}/privacy-policy` },
-          " once published.",
+          "For questions about the website, books, or permissions, please ",
+          { href: "/contact", text: "contact Hig" },
+          ". For information about how personal data is handled, please read our ",
+          { href: "/privacy-policy", text: "Privacy Policy" },
+          ".",
         ],
       ],
     },
