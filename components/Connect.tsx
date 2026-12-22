@@ -15,35 +15,35 @@ export default function Connect({
   return (
     <section id="contact" style={{ top }} className="absolute left-0 z-[6] h-[1213px] w-[1920px]">
       {/* image 31 (page y 5621) */}
-      <div className="absolute left-0 top-[78px] h-[1135px] w-[1920px] overflow-hidden">
+      <div className="pointer-events-none absolute left-0 top-[78px] h-[1135px] w-[1920px] overflow-hidden">
         <div className="absolute left-[-0.02%] top-[-8.62%] h-[114.98%] w-[100.04%]">
           <Image src="/images/connect-bg.png" alt="" fill sizes="1920px" className="object-cover" />
         </div>
       </div>
       {/* Ellipse 2 */}
-      <div className="absolute left-[-273px] top-0 h-[298px] w-[2445px]">
+      <div className="pointer-events-none absolute left-[-273px] top-0 h-[298px] w-[2445px]">
         <div className="absolute inset-[-50.34%_-6.13%]">
           <Image src="/icons/ellipse-2.svg" alt="" fill unoptimized />
         </div>
       </div>
       {/* Sparkle objects */}
-      <div className="twinkle absolute left-[405px] top-[234px] h-[32px] w-[34px] overflow-hidden">
+      <div className="twinkle pointer-events-none absolute left-[405px] top-[234px] h-[32px] w-[34px] overflow-hidden">
         <div className="absolute left-[2.74%] top-[0.7%] h-[96.93%] w-[94.61%]">
           <Image src="/images/object-1.png" alt="" fill sizes="34px" />
         </div>
       </div>
-      <div style={{ animationDelay: "1.2s" }} className="twinkle absolute left-[1656px] top-[551px] h-[32px] w-[34px] overflow-hidden">
+      <div style={{ animationDelay: "1.2s" }} className="twinkle pointer-events-none absolute left-[1656px] top-[551px] h-[32px] w-[34px] overflow-hidden">
         <div className="absolute left-[2.74%] top-[0.7%] h-[96.93%] w-[94.61%]">
           <Image src="/images/object-1.png" alt="" fill sizes="34px" />
         </div>
       </div>
-      <div style={{ animationDelay: "2.2s" }} className="twinkle absolute left-[1553px] top-[198px] h-[52px] w-[53px] overflow-hidden">
+      <div style={{ animationDelay: "2.2s" }} className="twinkle pointer-events-none absolute left-[1553px] top-[198px] h-[52px] w-[53px] overflow-hidden">
         <div className="absolute left-[1.44%] top-[1.89%] h-[97.2%] w-[97.54%]">
           <Image src="/images/object-2.png" alt="" fill sizes="53px" />
         </div>
       </div>
       {/* Rectangle 20 glow */}
-      <div className="absolute left-[-108px] top-[28px] h-[177px] w-[2136px] blur-[50px]">
+      <div className="pointer-events-none absolute left-[-108px] top-[28px] h-[177px] w-[2136px] blur-[50px]">
         <Image src="/images/glow-20.png" alt="" fill sizes="2136px" className="object-cover" />
       </div>
 

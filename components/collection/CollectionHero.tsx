@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { books, collectionOrder } from "@/lib/books";
-import GoldButton from "../GoldButton";
+import BookActions from "../BookActions";
 
 /* Figma "01 / Books by Hig" (page y 0 → 1230): the four books on the mossy rock
-   (same art as the home page's collection), heading, one-line intro, and an
-   "Explore book" button under each cover. */
+   (same art as the home page's collection), heading, one-line intro, and the
+   Explore / Buy pair under each cover. */
 const COVER_LEFT = [265, 635, 1005, 1375];
-const BUTTON_LEFT = [306, 676, 1046, 1416];
+/* 352px wide boxes centred on each cover (cover centre = COVER_LEFT + 140) */
+const ACTIONS_LEFT = [229, 599, 969, 1339];
 
 export default function CollectionHero() {
   return (
@@ -50,20 +51,17 @@ export default function CollectionHero() {
         />
       ))}
 
+      {/* Explore / Buy pair, same component as the home page collection, centred under each cover */}
       {collectionOrder.map((slug, i) => (
-        <GoldButton
+        <div
           key={slug}
-          label="EXPLORE  BOOK"
-          width={198}
-          size="sm"
-          icon="arrow-sm"
-          href={books[slug].href}
-          reveal="up"
-          delay={i + 2}
-          pinned={{ label: 25.5, arrow: 161.5 }}
-          className="z-[2]"
-          style={{ left: BUTTON_LEFT[i], top: 982 }}
-        />
+          data-reveal="up"
+          data-delay={i + 2}
+          style={{ left: ACTIONS_LEFT[i], top: 987 }}
+          className="absolute z-[2] h-[42px] w-[352px]"
+        >
+          <BookActions slug={slug} title={books[slug].caption.title} href={books[slug].href} className="w-[352px]" />
+        </div>
       ))}
     </section>
   );
