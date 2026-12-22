@@ -1,5 +1,6 @@
 import Image from "next/image";
 import CollectionCaptions from "./CollectionCaptions";
+import { AUTHOR_BIO } from "@/lib/author";
 
 /* Figma y 3061 → 4411. Local y = page y − 3061. */
 export default function Author() {
@@ -42,13 +43,8 @@ export default function Author() {
         <h2 data-reveal="up" data-delay="1" className="absolute left-0 top-[42px] w-[673px] font-playfair text-[70px] font-bold capitalize leading-[90px] text-heading">
           The Mind Behind <span className="italic">the Books.</span>
         </h2>
-        <p data-reveal="up" data-delay="2" className="absolute left-0 top-[240px] w-[712px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
-          Hig is a longtime Tallahassee resident, Florida State University alumnus, and amateur philosopher-mechanic.
-        </p>
-        <p data-reveal="up" data-delay="3" className="absolute left-0 top-[328px] w-[740px] font-montserrat text-[19px] font-medium capitalize leading-[37px] text-body">
-          For the past three decades, he has explored the connections between subatomic physics, natural patterns, and
-          the human condition. Through his writings, he invites readers to question familiar perspectives and discover
-          the deeper connections that shape our everyday existence.
+        <p data-reveal="up" data-delay="2" className="absolute left-0 top-[240px] w-[740px] font-montserrat text-[19px] font-medium leading-[37px] text-body">
+          {AUTHOR_BIO}
         </p>
 
         {/* Frame 8 — 30+ */}

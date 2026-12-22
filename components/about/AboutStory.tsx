@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AUTHOR_BIO } from "@/lib/author";
 
 /* Figma "02 / A life of observation" (page y 1080 → 2123). */
 export default function AboutStory() {
@@ -42,17 +43,16 @@ export default function AboutStory() {
         <span className="italic text-heading">to the Page</span>
       </h2>
       <p data-reveal="up" data-delay="2" className="absolute left-[949px] top-[408px] w-[776px] font-montserrat text-[22px] font-medium leading-[40px] text-body">
-        A longtime resident of Tallahassee and a Florida State University alumnus, Hig calls himself an amateur
-        philosopher-mechanic. The two halves of that description meet in his garage.
+        {AUTHOR_BIO}
       </p>
-      <p data-reveal="up" data-delay="3" className="absolute left-[949px] top-[552px] w-[776px] font-montserrat text-[22px] font-medium leading-[40px] text-body">
+      <p data-reveal="up" data-delay="3" className="absolute left-[949px] top-[640px] w-[776px] font-montserrat text-[22px] font-medium leading-[40px] text-body">
         In <span className="italic">The Little Tornado</span>, he describes a moment when a difficult job suddenly
         becomes easy. The tool moves smoothly in his hands. His mind goes quiet. That brief change gives him a
         question to carry back to the page.
       </p>
 
       {/* 30+ */}
-      <div data-reveal="up" data-delay="4" className="absolute left-[949px] top-[760px] h-[90px] w-[659px]">
+      <div data-reveal="up" data-delay="4" className="absolute left-[949px] top-[826px] h-[90px] w-[659px]">
         <p className="absolute left-0 top-0 font-playfair text-[70px] font-bold leading-[90px] text-heading whitespace-nowrap">30+</p>
         <div className="absolute left-[149px] top-[32px] flex h-[38px] w-0 items-center justify-center">
           <div className="flex-none rotate-90">

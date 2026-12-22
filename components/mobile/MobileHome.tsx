@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AUTHOR_BIO } from "@/lib/author";
 import { books, collectionOrder } from "@/lib/books";
 import MButton from "./MButton";
 import MobileBooks, { type BookCard } from "./MobileBooks";
@@ -57,13 +58,8 @@ function Author() {
           <h2 data-reveal="up" data-delay="1" className="mt-2 font-playfair text-[clamp(34px,9vw,64px)] font-bold capitalize leading-[1.1] text-heading">
             The Mind Behind <span className="italic">the Books.</span>
           </h2>
-          <p data-reveal="up" data-delay="2" className="mt-6 font-montserrat text-[16px] font-medium capitalize leading-[1.8] text-body">
-            Hig is a longtime Tallahassee resident, Florida State University alumnus, and amateur philosopher-mechanic.
-          </p>
-          <p data-reveal="up" data-delay="3" className="mt-4 font-montserrat text-[16px] font-medium capitalize leading-[1.8] text-body">
-            For the past three decades, he has explored the connections between subatomic physics, natural patterns, and
-            the human condition. Through his writings, he invites readers to question familiar perspectives and discover
-            the deeper connections that shape our everyday existence.
+          <p data-reveal="up" data-delay="2" className="mt-6 font-montserrat text-[16px] font-medium leading-[1.8] text-body">
+            {AUTHOR_BIO}
           </p>
 
           <div data-reveal="up" className="mt-8 flex items-center gap-5">

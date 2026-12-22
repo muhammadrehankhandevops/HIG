@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AUTHOR_BIO } from "@/lib/author";
 import MButton from "./MButton";
 import MobileBooks, { type BookCard } from "./MobileBooks";
 import MobileConnect from "./MobileConnect";
@@ -67,8 +68,7 @@ function Story() {
             <span className="italic text-heading">to the Page</span>
           </h2>
           <p data-reveal="up" data-delay="2" className="mt-6 font-montserrat text-[clamp(16px,4.2vw,22px)] font-medium leading-[1.75] text-body">
-            A longtime resident of Tallahassee and a Florida State University alumnus, Hig calls himself an amateur
-            philosopher-mechanic. The two halves of that description meet in his garage.
+            {AUTHOR_BIO}
           </p>
           <p data-reveal="up" data-delay="3" className="mt-4 font-montserrat text-[clamp(16px,4.2vw,22px)] font-medium leading-[1.75] text-body">
             In <span className="italic">The Little Tornado</span>, he describes a moment when a difficult job suddenly
