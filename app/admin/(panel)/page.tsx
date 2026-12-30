@@ -33,8 +33,10 @@ export default async function Page({ searchParams }: PageProps<"/admin">) {
   const query = typeof search.q === "string" ? search.q.trim().slice(0, 100) : "";
   const page = typeof search.page === "string" && /^[1-9]\d{0,4}$/.test(search.page) ? Number(search.page) : 1;
 
-  const counts = countPosts();
-  const { posts, total } = listAdminPosts({ filter, query, limit: PER_PAGE, offset: (page - 1) * PER_PAGE });
+  const [counts, { posts, total }] = await Promise.all([
+    countPosts(),
+    listAdminPosts({ filter, query, limit: PER_PAGE, offset: (page - 1) * PER_PAGE }),
+  ]);
 
   const href = (next: { status?: AdminFilter; page?: number }) => {
     const q = new URLSearchParams();

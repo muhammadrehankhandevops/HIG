@@ -6,7 +6,7 @@ import { isLiveSlug } from "@/lib/blog/posts";
    can no longer change (with Cache Components every page response starts with 200):
    - /admin/*: send signed-out visitors to the login page. Each admin page and action checks again.
    - /blog/<slug>: a real 404 for posts that do not exist, are drafts or are scheduled. */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const signedIn = verifyToken(request.cookies.get(SESSION_COOKIE)?.value);
 
@@ -21,10 +21,18 @@ export function proxy(request: NextRequest) {
   }
 
   // The admin may preview drafts.
-  if (!signedIn && !isLiveSlug(pathname.slice("/blog/".length))) {
-    return NextResponse.rewrite(new URL("/404", request.url));
+  if (signedIn) return NextResponse.next();
+  try {
+    if (await isLiveSlug(pathname.slice("/blog/".length))) return NextResponse.next();
+  } catch (err) {
+    console.error("Blog post could not be looked up:", err);
+    // 503, not 404: search engines keep the page and come back later.
+    return new NextResponse("This article is not available right now. Please try again in a few minutes.", {
+      status: 503,
+      headers: { "Retry-After": "300", "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" },
+    });
   }
-  return NextResponse.next();
+  return NextResponse.rewrite(new URL("/404", request.url));
 }
 
 export const config = { matcher: ["/admin", "/admin/:path*", "/blog/:slug"] };

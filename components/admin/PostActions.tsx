@@ -8,7 +8,7 @@ import type { PostStatus } from "@/lib/blog/posts";
 const act = "cursor-pointer text-[14.5px] font-semibold text-heading transition-colors hover:text-cream disabled:cursor-default disabled:opacity-50";
 
 /** Edit / View / Publish / Delete for one row of the post list. Delete asks once more, in place. */
-export default function PostActions({ id, slug, title, status, live }: { id: number; slug: string; title: string; status: PostStatus; live: boolean }) {
+export default function PostActions({ id, slug, title, status, live }: { id: string; slug: string; title: string; status: PostStatus; live: boolean }) {
   const [pending, start] = useTransition();
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState("");

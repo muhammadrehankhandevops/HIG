@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { getSession, requireAdmin } from "@/lib/admin/auth";
 import { SESSION_COOKIE, SESSION_SECONDS, checkCredentials, createToken, isAdminConfigured } from "@/lib/admin/session";
 import { UPLOAD_URL, autoExcerpt, hasContent, readingMinutes, sanitizePostHtml } from "@/lib/blog/content";
-import { deletePost, getPostById, savePost, slugTaken, type PostStatus } from "@/lib/blog/posts";
+import { SlugTakenError, deletePost, getPostById, savePost, slugTaken, type PostStatus } from "@/lib/blog/posts";
 import { SLUG_MAX, slugify } from "@/lib/blog/slug";
 
 /* ------------------------------ login ------------------------------ */
@@ -58,7 +58,7 @@ export async function logout(): Promise<void> {
 /* ------------------------------ posts ------------------------------ */
 
 export type PostPayload = {
-  id: number | null;
+  id: string | null;
   title: string;
   slug: string;
   excerpt: string;
@@ -77,7 +77,7 @@ export type PostPayload = {
 
 export type PostField = keyof PostPayload;
 export type SaveResult =
-  | { ok: true; id: number; slug: string; excerpt: string; status: PostStatus; publishedAt: string | null }
+  | { ok: true; id: string; slug: string; excerpt: string; status: PostStatus; publishedAt: string | null }
   | { ok: false; error: string; field?: PostField };
 
 const LIMITS = { title: 200, excerpt: 300, coverAlt: 200, category: 60, tags: 400, metaTitle: 120, metaDescription: 320 };
@@ -93,7 +93,7 @@ export async function saveBlogPost(payload: PostPayload): Promise<SaveResult> {
   const raw = (payload ?? {}) as Record<string, unknown>;
   const line = (key: PostField) => (typeof raw[key] === "string" ? raw[key].replace(/\s+/g, " ").trim() : "");
 
-  const id = Number.isSafeInteger(raw.id) ? Number(raw.id) : null;
+  const id = typeof raw.id === "string" ? raw.id : null;
   const status: PostStatus = raw.status === "published" ? "published" : "draft";
 
   const title = line("title");
@@ -108,12 +108,6 @@ export async function saveBlogPost(payload: PostPayload): Promise<SaveResult> {
   const coverImage = line("coverImage");
   if (coverImage && !UPLOAD_URL.test(coverImage)) return fail("Please upload the cover image again.", "coverImage");
 
-  // A typed slug must be free; one made from the title gets a number until it is.
-  const typed = slugify(line("slug"));
-  let slug = typed || slugify(title) || "post";
-  if (typed && slugTaken(typed, id)) return fail("Another post already uses this URL.", "slug");
-  for (let n = 2, base = slug; slugTaken(slug, id); n++) slug = `${base.slice(0, SLUG_MAX - 5)}-${n}`;
-
   const date = line("publishedAt") ? new Date(line("publishedAt")) : null;
   if (date && Number.isNaN(date.getTime())) return fail("This date is not valid.", "publishedAt");
   const publishedAt = date?.toISOString() ?? (status === "published" ? new Date().toISOString() : null);
@@ -121,31 +115,43 @@ export async function saveBlogPost(payload: PostPayload): Promise<SaveResult> {
   const tags = [...new Set(line("tags").split(",").map((t) => t.trim()).filter(Boolean))];
   const excerpt = line("excerpt") || autoExcerpt(content);
 
-  const savedId = savePost(id, {
-    title,
-    slug,
-    excerpt,
-    content,
-    coverImage,
-    coverAlt: line("coverAlt"),
-    category: line("category"),
-    tags,
-    metaTitle: line("metaTitle"),
-    metaDescription: line("metaDescription"),
-    readingMinutes: readingMinutes(content),
-    status,
-    publishedAt,
-  });
-  if (savedId === null) return fail("This post was deleted in the meantime.");
-  return { ok: true, id: savedId, slug, excerpt, status, publishedAt };
+  try {
+    // A typed slug must be free; one made from the title gets a number until it is.
+    const typed = slugify(line("slug"));
+    let slug = typed || slugify(title) || "post";
+    if (typed && (await slugTaken(typed, id))) throw new SlugTakenError();
+    for (let n = 2, base = slug; await slugTaken(slug, id); n++) slug = `${base.slice(0, SLUG_MAX - 5)}-${n}`;
+
+    const savedId = await savePost(id, {
+      title,
+      slug,
+      excerpt,
+      content,
+      coverImage,
+      coverAlt: line("coverAlt"),
+      category: line("category"),
+      tags,
+      metaTitle: line("metaTitle"),
+      metaDescription: line("metaDescription"),
+      readingMinutes: readingMinutes(content),
+      status,
+      publishedAt,
+    });
+    if (savedId === null) return fail("This post was deleted in the meantime.");
+    return { ok: true, id: savedId, slug, excerpt, status, publishedAt };
+  } catch (err) {
+    if (err instanceof SlugTakenError) return fail("Another post already uses this URL.", "slug");
+    console.error("Blog post could not be saved:", err);
+    return fail("Not saved: the database could not be reached. Your text is still here, please try again.");
+  }
 }
 
-export async function setBlogPostStatus(id: number, status: PostStatus): Promise<{ error: string }> {
+export async function setBlogPostStatus(id: string, status: PostStatus): Promise<{ error: string }> {
   await requireAdmin();
-  const post = Number.isSafeInteger(id) ? getPostById(id) : null;
+  const post = await getPostById(id);
   if (!post) return { error: "This post no longer exists." };
   if (status === "published" && !hasContent(post.content)) return { error: "This post is still empty." };
-  savePost(id, {
+  await savePost(id, {
     ...post,
     status: status === "published" ? "published" : "draft",
     publishedAt: post.publishedAt ?? (status === "published" ? new Date().toISOString() : null),
@@ -154,8 +160,8 @@ export async function setBlogPostStatus(id: number, status: PostStatus): Promise
   return { error: "" };
 }
 
-export async function deleteBlogPost(id: number): Promise<void> {
+export async function deleteBlogPost(id: string): Promise<void> {
   await requireAdmin();
-  if (Number.isSafeInteger(id)) deletePost(id);
+  await deletePost(id);
   refresh();
 }
