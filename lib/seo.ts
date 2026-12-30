@@ -28,11 +28,12 @@ export const legalRobots: Metadata["robots"] = LEGAL_PAGES_APPROVED
   ? { index: true, follow: true }
   : { index: false, follow: true };
 
-/** Published, indexable pages (the sitemap + canonical set). Legal pages are added by app/sitemap.ts when approved. */
+/** Published, indexable pages (the sitemap + canonical set). app/sitemap.ts adds the blog posts, and the legal pages when approved. */
 export const publicRoutes = [
   "/",
   "/about",
   "/books",
+  "/blog",
   "/contact",
   "/the-little-tornado",
   "/no-true-secrets",

@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import Author from "@/components/Author";
+import { HomeBlog } from "@/components/blog/HomeBlog";
 import Collection from "@/components/Collection";
 import Connect from "@/components/Connect";
 import DesignCanvas from "@/components/DesignCanvas";
@@ -27,8 +29,14 @@ export default function Home() {
           <Author />
           <Navbar />
           <Featured />
-          <Connect />
-          <Footer />
+          <Suspense fallback={null}>
+            <HomeBlog />
+          </Suspense>
+          {/* Moves down by the height of the blog section once there are posts (globals.css) */}
+          <div className="home-tail">
+            <Connect />
+            <Footer />
+          </div>
           <NoteSection />
         </DesignCanvas>
       </main>

@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-export type NavLabel = "Home" | "About" | "Books" | "Contact";
+export type NavLabel = "Home" | "About" | "Books" | "Blog" | "Contact";
 
 const links: { label: NavLabel; href: string }[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Books", href: "/books" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

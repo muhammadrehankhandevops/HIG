@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import { AUTHOR_BIO } from "@/lib/author";
 import { books, collectionOrder } from "@/lib/books";
+import { MobileHomeBlog } from "../blog/HomeBlog";
 import MButton from "./MButton";
 import MobileBooks, { type BookCard } from "./MobileBooks";
 import MobileConnect from "./MobileConnect";
@@ -176,6 +178,9 @@ export default function MobileHome() {
       <MobileBooks items={homeBooks} />
       <Author />
       <Featured />
+      <Suspense fallback={null}>
+        <MobileHomeBlog />
+      </Suspense>
       <MobileConnect />
     </MobileLayout>
   );

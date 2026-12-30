@@ -1,0 +1,82 @@
+/* CKEditor in the site's colours. Set on :root (doubled, to win over CKEditor's own :root) because it
+   derives more variables from these there. Only loaded with the editor.
+   The writing area uses .post-body, so it looks like the published page. */
+:root:root {
+  --ck-border-radius: 8px;
+  --ck-color-base-foreground: #06202d;
+  --ck-color-base-background: #041a26;
+  --ck-color-base-border: rgba(237, 182, 107, 0.4);
+  --ck-color-base-text: #f9f3dc;
+  --ck-color-base-active: #edb66b;
+  --ck-color-base-active-focus: #f8d193;
+  --ck-color-base-error: #ff9b8a;
+  --ck-color-text: #f9f3dc;
+  --ck-color-focus-border: #edb66b;
+  --ck-color-focus-outer-shadow: rgba(237, 182, 107, 0.2);
+  --ck-color-shadow-drop: rgba(0, 0, 0, 0.6);
+  --ck-color-button-default-hover-background: #0e3442;
+  --ck-color-button-default-active-background: #124153;
+  --ck-color-button-on-background: #17465a;
+  --ck-color-button-on-hover-background: #1c5268;
+  --ck-color-button-on-active-background: #1c5268;
+  --ck-color-button-on-color: #f8d193;
+  --ck-color-button-action-background: #c39454;
+  --ck-color-button-action-hover-background: #d8a765;
+  --ck-color-button-action-active-background: #d8a765;
+  --ck-color-button-action-text: #061015;
+  --ck-color-switch-button-off-background: #3b5561;
+  --ck-color-switch-button-off-hover-background: #48646f;
+  --ck-color-switch-button-on-background: #c39454;
+  --ck-color-switch-button-on-hover-background: #d8a765;
+  --ck-color-switch-button-inner-background: #fff;
+  --ck-color-dropdown-panel-background: #06202d;
+  --ck-color-dropdown-panel-border: rgba(237, 182, 107, 0.4);
+  --ck-color-dialog-background: #06202d;
+  --ck-color-dialog-form-header-border: rgba(237, 182, 107, 0.3);
+  --ck-color-input-background: #00111b;
+  --ck-color-input-border: rgba(237, 182, 107, 0.4);
+  --ck-color-input-text: #f9f3dc;
+  --ck-color-input-disabled-background: #0b2430;
+  --ck-color-input-disabled-text: #9fb0b5;
+  --ck-color-labeled-field-label-background: #00111b;
+  --ck-color-list-background: #06202d;
+  --ck-color-list-button-hover-background: #0e3442;
+  --ck-color-list-button-on-background: #17465a;
+  --ck-color-list-button-on-background-focus: #1c5268;
+  --ck-color-list-button-on-text: #f8d193;
+  --ck-color-panel-background: #06202d;
+  --ck-color-panel-border: rgba(237, 182, 107, 0.4);
+  --ck-color-toolbar-background: #06202d;
+  --ck-color-toolbar-border: rgba(237, 182, 107, 0.4);
+  --ck-color-tooltip-background: #f9f3dc;
+  --ck-color-tooltip-text: #061015;
+  --ck-color-engine-placeholder-text: rgba(176, 194, 199, 0.75);
+  --ck-color-widget-type-around-button: #c39454;
+  --ck-color-widget-hover-border: #f8d193;
+  --ck-color-image-caption-background: transparent;
+  --ck-color-image-caption-text: rgba(249, 243, 220, 0.72);
+  --ck-color-table-focused-cell-background: rgba(237, 182, 107, 0.12);
+  --ck-color-link-default: #f8d193;
+  --ck-font-face: var(--font-montserrat-sans), sans-serif;
+}
+
+.rich-editor .ck.ck-editor__editable_inline.post-body {
+  min-height: 520px;
+  max-height: 78vh;
+  padding: 26px clamp(18px, 4vw, 52px) 40px;
+  background: #00111b;
+}
+.rich-editor .ck.ck-toolbar { position: relative; z-index: 2; }
+.ck-content.post-body > .ck-widget { margin-top: 1.35em; }
+
+/* CKEditor's own table look (narrow, centred, grey lines) would hide how the table really appears.
+   Same selectors as in ckeditor5.css, plus .post-body to win. */
+.ck-content.post-body figure.table:not(.layout-table) { display: block; width: auto; margin-inline: 0; overflow: visible; }
+.ck-content.post-body figure.table:not(.layout-table) > table { width: 100%; height: auto; border: 0; }
+.ck-content.post-body figure.table:not(.layout-table) > table > * > tr > :is(th, td) {
+  min-width: 7em;
+  padding: 0.7em 0.95em;
+  border: 1px solid rgba(237, 182, 107, 0.3);
+}
+.ck-content.post-body figure.table:not(.layout-table) > table > * > tr > th { background: rgba(24, 72, 112, 0.4); }
+.ck-content.post-body blockquote { margin-inline: 0; }

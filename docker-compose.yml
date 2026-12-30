@@ -21,6 +21,15 @@ services:
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-}
       CONTACT_TO: ${CONTACT_TO:-}
+      # Blog admin login (/admin), from the same .env.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      CKEDITOR_LICENSE_KEY: ${CKEDITOR_LICENSE_KEY:-}
+
+    # Blog database and uploaded images. Survives rebuilds and redeploys; back this volume up,
+    # and never run "docker compose down -v" on the server (it deletes the blog).
+    volumes:
+      - hig-blog-data:/app/data
 
     restart: unless-stopped
 
@@ -36,3 +45,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
+
+volumes:
+  hig-blog-data:
