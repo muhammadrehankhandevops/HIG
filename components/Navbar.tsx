@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-type LinkLabel = "Home" | "About" | "Books" | "Contact";
+type LinkLabel = "Home" | "About" | "Books" | "Blog" | "Contact";
 
 const links: { label: LinkLabel; href: string; left: number }[] = [
   { label: "Home", href: "#", left: 0 },
   { label: "About", href: "/about", left: 156.19 },
   { label: "Books", href: "/books", left: 312.1 },
-  { label: "Contact", href: "/contact", left: 466.9 },
+  { label: "Blog", href: "/blog", left: 466.9 },
+  { label: "Contact", href: "/contact", left: 602.9 },
 ];
 
 /** `active` highlights the current page's link (`null` = none, e.g. legal pages); `hrefs` overrides link targets (sub-pages). */
@@ -35,7 +36,7 @@ export default function Navbar({
       </Link>
 
       {/* Nav links */}
-      <nav className="absolute left-[483px] top-[6px] h-[30px] w-[566px]">
+      <nav className="absolute left-[415px] top-[6px] h-[30px] w-[702px]">
         {links.map((l) => (
           <Link
             key={l.label}

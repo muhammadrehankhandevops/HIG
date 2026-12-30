@@ -60,6 +60,19 @@ body {
   }
 }
 
+/* Home page: the blog section (components/blog/HomeBlog) only exists once a post is published.
+   When it does, the canvas grows and "Let's connect" + the footer move down by the same amount. */
+.design-canvas:has(.home-blog) {
+  --home-blog-height: 920px;
+  height: calc(6756px + var(--home-blog-height));
+}
+.home-tail {
+  position: absolute;
+  left: 0;
+  top: var(--home-blog-height, 0px);
+  width: 1920px;
+}
+
 /* ------------------------------------------------------------------ */
 /* Motion                                                              */
 /* ------------------------------------------------------------------ */

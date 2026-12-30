@@ -5,6 +5,7 @@ const quick = [
   { label: "Home", href: "/" },
   { label: "Books", href: "/books" },
   { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

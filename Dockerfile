@@ -31,6 +31,7 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
+ENV DATA_DIR=/app/data
 
 COPY package.json package-lock.json ./
 
@@ -40,7 +41,8 @@ COPY --from=builder --chown=node:node /app/.next ./.next
 COPY --from=builder --chown=node:node /app/public ./public
 COPY --from=builder --chown=node:node /app/next.config.ts ./next.config.ts
 
-RUN chown node:node /app
+# The blog volume is mounted on /app/data and takes over this owner the first time.
+RUN mkdir -p /app/data && chown node:node /app /app/data
 
 USER node
 
