@@ -13,9 +13,6 @@
 # testing
 /coverage
 
-# blog database + uploaded images (production: Docker volume)
-/data/
-
 # next.js
 /.next/
 /out/

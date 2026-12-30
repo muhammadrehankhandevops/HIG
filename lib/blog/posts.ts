@@ -1,11 +1,11 @@
-import type { SQLInputValue } from "node:sqlite";
-import { db } from "./db";
+import { MongoServerError, ObjectId, type Filter, type WithId } from "mongodb";
+import { postsCollection, type PostDoc } from "./db";
 
-export type PostStatus = "draft" | "published";
+export type PostStatus = PostDoc["status"];
 
 /** What lists and cards need: everything except the article body and SEO overrides. */
 export type PostSummary = {
-  id: number;
+  id: string;
   slug: string;
   title: string;
   excerpt: string;
@@ -28,55 +28,50 @@ export type Post = PostSummary & {
 
 export type PostInput = Omit<Post, "id" | "updatedAt">;
 
-type Row = Record<string, string | number | null>;
+const NOT_IN_SUMMARY = { content: 0, tags: 0, metaTitle: 0, metaDescription: 0, createdAt: 0 } as const;
+type SummaryDoc = Omit<WithId<PostDoc>, keyof typeof NOT_IN_SUMMARY>;
 
-const SUMMARY =
-  "id, slug, title, excerpt, cover_image, cover_alt, category, reading_minutes, status, published_at, updated_at";
-/** Live right now: published and not scheduled for later. Binds one ISO timestamp. */
-const LIVE = "status = 'published' AND published_at <= ?";
+/** Live right now: published and not scheduled for later. */
+const live = () => ({ status: "published" as const, publishedAt: { $lte: new Date() } });
 
-const now = () => new Date().toISOString();
-
-function toSummary(r: Row): PostSummary {
+function toSummary(d: SummaryDoc): PostSummary {
   return {
-    id: Number(r.id),
-    slug: String(r.slug),
-    title: String(r.title),
-    excerpt: String(r.excerpt),
-    coverImage: String(r.cover_image),
-    coverAlt: String(r.cover_alt),
-    category: String(r.category),
-    readingMinutes: Number(r.reading_minutes),
-    status: r.status as PostStatus,
-    publishedAt: r.published_at === null ? null : String(r.published_at),
-    updatedAt: String(r.updated_at),
+    id: d._id.toHexString(),
+    slug: d.slug,
+    title: d.title,
+    excerpt: d.excerpt,
+    coverImage: d.coverImage,
+    coverAlt: d.coverAlt,
+    category: d.category,
+    readingMinutes: d.readingMinutes,
+    status: d.status,
+    publishedAt: d.publishedAt?.toISOString() ?? null,
+    updatedAt: d.updatedAt.toISOString(),
   };
 }
 
-function toPost(r: Row): Post {
+function toPost(d: WithId<PostDoc>): Post {
   return {
-    ...toSummary(r),
-    content: String(r.content),
-    tags: JSON.parse(String(r.tags)) as string[],
-    metaTitle: String(r.meta_title),
-    metaDescription: String(r.meta_description),
+    ...toSummary(d),
+    content: d.content,
+    tags: d.tags,
+    metaTitle: d.metaTitle,
+    metaDescription: d.metaDescription,
   };
 }
 
-function all(sql: string, ...args: SQLInputValue[]) {
-  return db().prepare(sql).all(...args) as Row[];
-}
-function one(sql: string, ...args: SQLInputValue[]) {
-  return db().prepare(sql).get(...args) as Row | undefined;
-}
+/** Ids come from URLs and form posts, so anything that is not one means "no such post". */
+const objectId = (id: unknown) => (typeof id === "string" && /^[a-f0-9]{24}$/.test(id) ? new ObjectId(id) : null);
+
+const byName = (names: string[]) => names.sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
 
 export function isLive(post: Pick<Post, "status" | "publishedAt">): boolean {
-  return post.status === "published" && post.publishedAt !== null && post.publishedAt <= now();
+  return post.status === "published" && post.publishedAt !== null && post.publishedAt <= new Date().toISOString();
 }
 
 /* ------------------------------ public site ------------------------------ */
 
-export function listLivePosts({
+export async function listLivePosts({
   limit,
   offset = 0,
   category = "",
@@ -84,65 +79,78 @@ export function listLivePosts({
   limit: number;
   offset?: number;
   category?: string;
-}): { posts: PostSummary[]; total: number } {
-  const where = `${LIVE}${category ? " AND category = ?" : ""}`;
-  const args = category ? [now(), category] : [now()];
-  return {
-    posts: all(
-      `SELECT ${SUMMARY} FROM posts WHERE ${where} ORDER BY published_at DESC, id DESC LIMIT ? OFFSET ?`,
-      ...args,
-      limit,
-      offset,
-    ).map(toSummary),
-    total: Number(one(`SELECT COUNT(*) AS n FROM posts WHERE ${where}`, ...args)?.n ?? 0),
-  };
+}): Promise<{ posts: PostSummary[]; total: number }> {
+  const posts = await postsCollection();
+  const where: Filter<PostDoc> = category ? { ...live(), category } : live();
+  const [docs, total] = await Promise.all([
+    posts
+      .find(where)
+      .project<SummaryDoc>(NOT_IN_SUMMARY)
+      .sort({ publishedAt: -1, _id: -1 })
+      .skip(offset)
+      .limit(limit)
+      .toArray(),
+    posts.countDocuments(where),
+  ]);
+  return { posts: docs.map(toSummary), total };
 }
 
-export function listLiveCategories(): string[] {
-  return all(
-    `SELECT DISTINCT category FROM posts WHERE ${LIVE} AND category <> '' ORDER BY category COLLATE NOCASE`,
-    now(),
-  ).map((r) => String(r.category));
+export async function listLiveCategories(): Promise<string[]> {
+  return byName(await (await postsCollection()).distinct("category", { ...live(), category: { $ne: "" } }));
 }
 
 /** Newest other posts, same category first. */
-export function listRelatedPosts(post: Post, limit: number): PostSummary[] {
-  return all(
-    `SELECT ${SUMMARY} FROM posts WHERE ${LIVE} AND id <> ?
-     ORDER BY (category <> '' AND category = ?) DESC, published_at DESC LIMIT ?`,
-    now(),
-    post.id,
-    post.category,
-    limit,
-  ).map(toSummary);
+export async function listRelatedPosts(post: Post, limit: number): Promise<PostSummary[]> {
+  const docs = await (await postsCollection())
+    .aggregate<SummaryDoc>([
+      { $match: { ...live(), _id: { $ne: objectId(post.id) } } },
+      { $project: NOT_IN_SUMMARY },
+      { $set: { related: { $and: [{ $ne: ["$category", ""] }, { $eq: ["$category", { $literal: post.category }] }] } } },
+      { $sort: { related: -1, publishedAt: -1, _id: -1 } },
+      { $limit: limit },
+    ])
+    .toArray();
+  return docs.map(toSummary);
 }
 
-export function isLiveSlug(slug: string): boolean {
-  return one(`SELECT 1 AS found FROM posts WHERE slug = ? AND ${LIVE}`, slug, now()) !== undefined;
+export async function isLiveSlug(slug: string): Promise<boolean> {
+  return (await (await postsCollection()).findOne({ slug, ...live() }, { projection: { _id: 1 } })) !== null;
 }
 
-export function listSitemapPosts(): { slug: string; updatedAt: string }[] {
-  return all(`SELECT slug, updated_at FROM posts WHERE ${LIVE} ORDER BY published_at DESC`, now()).map((r) => ({
-    slug: String(r.slug),
-    updatedAt: String(r.updated_at),
-  }));
+export async function listSitemapPosts(): Promise<{ slug: string; updatedAt: string }[]> {
+  const docs = await (await postsCollection())
+    .find(live())
+    .project<Pick<PostDoc, "slug" | "updatedAt">>({ slug: 1, updatedAt: 1 })
+    .sort({ publishedAt: -1, _id: -1 })
+    .toArray();
+  return docs.map((d) => ({ slug: d.slug, updatedAt: d.updatedAt.toISOString() }));
 }
 
 /* --------------------- any status: callers check access -------------------- */
 
-export function getPostBySlug(slug: string): Post | null {
-  const row = one("SELECT * FROM posts WHERE slug = ?", slug);
-  return row ? toPost(row) : null;
+export async function getPostBySlug(slug: string): Promise<Post | null> {
+  const doc = await (await postsCollection()).findOne({ slug });
+  return doc && toPost(doc);
 }
 
-export function getPostById(id: number): Post | null {
-  const row = one("SELECT * FROM posts WHERE id = ?", id);
-  return row ? toPost(row) : null;
+export async function getPostById(id: string): Promise<Post | null> {
+  const _id = objectId(id);
+  const doc = _id && (await (await postsCollection()).findOne({ _id }));
+  return doc && toPost(doc);
 }
 
 export type AdminFilter = "all" | "published" | "scheduled" | "draft";
 
-export function listAdminPosts({
+const adminFilter = (filter: AdminFilter): Filter<PostDoc> =>
+  filter === "published"
+    ? live()
+    : filter === "scheduled"
+      ? { status: "published", publishedAt: { $gt: new Date() } }
+      : filter === "draft"
+        ? { status: "draft" }
+        : {};
+
+export async function listAdminPosts({
   filter,
   query,
   limit,
@@ -152,100 +160,83 @@ export function listAdminPosts({
   query: string;
   limit: number;
   offset: number;
-}): { posts: PostSummary[]; total: number } {
-  const conditions: string[] = [];
-  const args: SQLInputValue[] = [];
-  if (filter === "draft") conditions.push("status = 'draft'");
-  if (filter === "published" || filter === "scheduled") {
-    conditions.push(`status = 'published' AND published_at ${filter === "published" ? "<=" : ">"} ?`);
-    args.push(now());
-  }
+}): Promise<{ posts: PostSummary[]; total: number }> {
+  const posts = await postsCollection();
+  const where = adminFilter(filter);
   if (query) {
-    const like = `%${query.replace(/[\\%_]/g, "\\$&")}%`;
-    conditions.push("(title LIKE ? ESCAPE '\\' OR slug LIKE ? ESCAPE '\\' OR category LIKE ? ESCAPE '\\')");
-    args.push(like, like, like);
+    const text = { $regex: query.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&"), $options: "i" };
+    where.$or = [{ title: text }, { slug: text }, { category: text }];
   }
-  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
-  return {
-    posts: all(
-      `SELECT ${SUMMARY} FROM posts ${where} ORDER BY COALESCE(published_at, updated_at) DESC, id DESC LIMIT ? OFFSET ?`,
-      ...args,
-      limit,
-      offset,
-    ).map(toSummary),
-    total: Number(one(`SELECT COUNT(*) AS n FROM posts ${where}`, ...args)?.n ?? 0),
-  };
+  const [docs, total] = await Promise.all([
+    posts
+      .aggregate<SummaryDoc>([
+        { $match: where },
+        { $project: NOT_IN_SUMMARY },
+        { $set: { sortedBy: { $ifNull: ["$publishedAt", "$updatedAt"] } } },
+        { $sort: { sortedBy: -1, _id: -1 } },
+        { $skip: offset },
+        { $limit: limit },
+      ])
+      .toArray(),
+    posts.countDocuments(where),
+  ]);
+  return { posts: docs.map(toSummary), total };
 }
 
-export function countPosts(): Record<AdminFilter, number> {
-  const t = now();
-  const r = one(
-    `SELECT COUNT(*) AS total,
-            COALESCE(SUM(status = 'draft'), 0) AS draft,
-            COALESCE(SUM(status = 'published' AND published_at <= ?), 0) AS live,
-            COALESCE(SUM(status = 'published' AND published_at > ?), 0) AS scheduled
-     FROM posts`,
-    t,
-    t,
+export async function countPosts(): Promise<Record<AdminFilter, number>> {
+  const posts = await postsCollection();
+  const [all, published, scheduled, draft] = await Promise.all(
+    (["all", "published", "scheduled", "draft"] as const).map((f) => posts.countDocuments(adminFilter(f))),
   );
-  return {
-    all: Number(r?.total),
-    published: Number(r?.live),
-    scheduled: Number(r?.scheduled),
-    draft: Number(r?.draft),
-  };
+  return { all, published, scheduled, draft };
 }
 
 /** Every category in use, for the editor's suggestions. */
-export function listCategories(): string[] {
-  return all("SELECT DISTINCT category FROM posts WHERE category <> '' ORDER BY category COLLATE NOCASE").map((r) =>
-    String(r.category),
-  );
+export async function listCategories(): Promise<string[]> {
+  return byName(await (await postsCollection()).distinct("category", { category: { $ne: "" } }));
 }
 
-export function slugTaken(slug: string, exceptId: number | null): boolean {
-  return one("SELECT 1 AS found FROM posts WHERE slug = ? AND id <> ?", slug, exceptId ?? 0) !== undefined;
+export async function slugTaken(slug: string, exceptId: string | null): Promise<boolean> {
+  const _id = objectId(exceptId);
+  const where: Filter<PostDoc> = _id ? { slug, _id: { $ne: _id } } : { slug };
+  return (await (await postsCollection()).findOne(where, { projection: { _id: 1 } })) !== null;
 }
+
+/** Another post got this slug between slugTaken() and savePost(). */
+export class SlugTakenError extends Error {}
 
 /** Inserts (`id` null) or updates; returns the post id, or null when that post no longer exists. */
-export function savePost(id: number | null, p: PostInput): number | null {
-  const t = now();
-  const values = [
-    p.slug,
-    p.title,
-    p.excerpt,
-    p.content,
-    p.coverImage,
-    p.coverAlt,
-    p.category,
-    JSON.stringify(p.tags),
-    p.metaTitle,
-    p.metaDescription,
-    p.readingMinutes,
-    p.status,
-    p.publishedAt,
-    t,
-  ];
-  if (id === null) {
-    const res = db()
-      .prepare(
-        `INSERT INTO posts (slug, title, excerpt, content, cover_image, cover_alt, category, tags, meta_title,
-           meta_description, reading_minutes, status, published_at, updated_at, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      )
-      .run(...values, t);
-    return Number(res.lastInsertRowid);
+export async function savePost(id: string | null, p: PostInput): Promise<string | null> {
+  const updatedAt = new Date();
+  // Field by field: `p` may be a whole Post, with fields that do not belong in the document.
+  const values = {
+    slug: p.slug,
+    title: p.title,
+    excerpt: p.excerpt,
+    content: p.content,
+    coverImage: p.coverImage,
+    coverAlt: p.coverAlt,
+    category: p.category,
+    tags: p.tags,
+    metaTitle: p.metaTitle,
+    metaDescription: p.metaDescription,
+    readingMinutes: p.readingMinutes,
+    status: p.status,
+    publishedAt: p.publishedAt === null ? null : new Date(p.publishedAt),
+    updatedAt,
+  };
+  const posts = await postsCollection();
+  try {
+    if (id === null) return (await posts.insertOne({ ...values, createdAt: updatedAt })).insertedId.toHexString();
+    const _id = objectId(id);
+    return _id && (await posts.updateOne({ _id }, { $set: values })).matchedCount > 0 ? id : null;
+  } catch (err) {
+    if (err instanceof MongoServerError && err.code === 11000) throw new SlugTakenError();
+    throw err;
   }
-  const res = db()
-    .prepare(
-      `UPDATE posts SET slug = ?, title = ?, excerpt = ?, content = ?, cover_image = ?, cover_alt = ?, category = ?,
-         tags = ?, meta_title = ?, meta_description = ?, reading_minutes = ?, status = ?, published_at = ?, updated_at = ?
-       WHERE id = ?`,
-    )
-    .run(...values, id);
-  return Number(res.changes) > 0 ? id : null;
 }
 
-export function deletePost(id: number): void {
-  db().prepare("DELETE FROM posts WHERE id = ?").run(id);
+export async function deletePost(id: string): Promise<void> {
+  const _id = objectId(id);
+  if (_id) await (await postsCollection()).deleteOne({ _id });
 }

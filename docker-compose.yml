@@ -21,15 +21,17 @@ services:
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-}
       CONTACT_TO: ${CONTACT_TO:-}
-      # Blog admin login (/admin), from the same .env.
+      # Blog: posts in MongoDB, images in S3 under S3_PREFIX, login for /admin. Same .env.
+      MONGODB_URI: ${MONGODB_URI:-}
+      MONGODB_DB: ${MONGODB_DB:-hig_blog}
+      AWS_REGION: ${AWS_REGION:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_PREFIX: ${S3_PREFIX:-hig}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
       CKEDITOR_LICENSE_KEY: ${CKEDITOR_LICENSE_KEY:-}
-
-    # Blog database and uploaded images. Survives rebuilds and redeploys; back this volume up,
-    # and never run "docker compose down -v" on the server (it deletes the blog).
-    volumes:
-      - hig-blog-data:/app/data
 
     restart: unless-stopped
 
@@ -45,6 +47,3 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
-
-volumes:
-  hig-blog-data:

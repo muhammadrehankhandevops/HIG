@@ -43,7 +43,16 @@ const chip =
 
 async function PostList({ searchParams }: { searchParams: Search }) {
   const { page, category } = await readSearch(searchParams);
-  const { posts, pages, categories } = await getBlogPage(page, category);
+  const list = await getBlogPage(page, category);
+  if (!list) {
+    return (
+      <div className="py-[clamp(24px,6vw,72px)] text-center">
+        <p className="font-playfair text-[clamp(24px,4vw,34px)] font-medium text-heading">The blog is not available right now</p>
+        <p className="mt-3 font-montserrat text-[17px] font-medium leading-[1.7] text-body">Please try again in a few minutes.</p>
+      </div>
+    );
+  }
+  const { posts, pages, categories } = list;
 
   return (
     <>
